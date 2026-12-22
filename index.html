@@ -237,6 +237,70 @@ addEventListener('resize',()=>{if($('homePage').classList.contains('active'))dra
 render();
 </script>
 </body>
+</html>('previewBox').style.display='none';$('fileInfo').textContent='Foto dihapus.';};
+$('letterForm').onsubmit=e=>{
+e.preventDefault();
+let x={id:editingId||String(Date.now()),...Object.fromEntries(['number','date','recipient','subject','summary','signer'].map(k=>[k,$(k).value.trim()])),photo:tempPhoto,photoName:tempPhotoName};
+letters=editingId?letters.map(y=>y.id===editingId?x:y):[...letters,x];
+try{persist();}catch(err){alert('Penyimpanan penuh! Hapus foto lama atau pakai foto lebih kecil (di bawah 500KB).');return;}
+resetForm();showPage('list');
+};
+$('cancelBtn').onclick=resetForm;
+$('search').oninput=renderList;
+function renderList(){
+let q=$('search').value.toLowerCase();
+let a=letters.filter(x=>[x.number,x.recipient,x.subject].join(' ').toLowerCase().includes(q)).sort((x,y)=>y.date.localeCompare(x.date));
+$('tableBody').innerHTML='';$('empty').hidden=!!a.length;
+a.forEach((x,i)=>{
+let tr=document.createElement('tr');
+[i+1,x.number,x.date,x.recipient,x.subject].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.append(td);});
+let tdFoto=document.createElement('td');
+if(x.photo && x.photo.startsWith('data:image')){let im=document.createElement('img');im.src=x.photo;im.className='thumb';im.onclick=()=>window.open(x.photo,'_blank');tdFoto.append(im);}
+else if(x.photoName){tdFoto.textContent='📄 '+x.photoName;}else{tdFoto.textContent='-';}
+tr.append(tdFoto);
+let td=document.createElement('td');
+let ed=document.createElement('button');let del=document.createElement('button');let pr=document.createElement('button');
+ed.className='btn alt';ed.textContent='Edit';ed.onclick=()=>editLetter(x.id);
+del.className='btn red';del.textContent='Hapus';del.style.marginLeft='5px';del.onclick=()=>{if(confirm('Hapus surat '+x.number+'?')){letters=letters.filter(y=>y.id!==x.id);persist();}};
+pr.className='btn';pr.textContent='Cetak';pr.style.marginLeft='5px';pr.onclick=()=>printLetter(x.id);
+td.append(ed,del,pr);tr.append(td);$('tableBody').append(tr);
+});
+}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function printLetter(id){
+const x=letters.find(y=>y.id===id);if(!x)return;
+const w=window.open('','_blank');if(!w){alert('Izinkan pop-up browser untuk mencetak surat.');return;}
+let fotoHTML=x.photo?`<div style="margin-top:15px"><b>Lampiran Foto:</b><br><img src="${x.photo}" style="max-width:400px;max-height:300px;border:1px solid #ccc;margin-top:8px"></div>`:(x.photoName?`<p><b>Lampiran:</b> ${escapeHTML(x.photoName)}</p>`:'');
+w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Cetak Surat ${escapeHTML(x.number)}</title><style>body{font-family:Arial,sans-serif;margin:35px;color:#111}h2{text-align:center;font-size:19px}table{width:100%;border-collapse:collapse;margin-top:25px}td{padding:9px 5px;vertical-align:top;font-size:14px}.sign{text-align:right;margin-top:55px}@media print{body{margin:20mm}}</style></head><body><h2>SURAT KELUAR KANTOR URUSAN AGAMA JATINUNGGAL</h2><hr><table><tr><td width="150">Nomor Surat</td><td>: ${escapeHTML(x.number)}</td></tr><tr><td>Tanggal</td><td>: ${escapeHTML(x.date)}</td></tr><tr><td>Tujuan</td><td>: ${escapeHTML(x.recipient)}</td></tr><tr><td>Perihal</td><td>: ${escapeHTML(x.subject)}</td></tr><tr><td>Keterangan</td><td>: ${escapeHTML(x.summary||'-')}</td></tr></table>${fotoHTML}<div class="sign"><p>Penandatangan,</p><br><br><br><b>${escapeHTML(x.signer||'')}</b></div><script>window.onload=()=>window.print();<\/script></body></html>`);
+w.document.close();
+}
+function printAllLetters(){
+if(!letters.length){alert('Belum ada surat yang tersimpan.');return;}
+const w=window.open('','_blank');if(!w){alert('Izinkan pop-up browser untuk mencetak surat.');return;}
+const rows=[...letters].sort((a,b)=>a.date.localeCompare(b.date)).map((x,i)=>`<tr><td>${i+1}</td><td>${escapeHTML(x.number)}</td><td>${escapeHTML(x.date)}</td><td>${escapeHTML(x.recipient)}</td><td>${escapeHTML(x.subject)}</td><td>${escapeHTML(x.summary||'-')}</td></tr>`).join('');
+w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Daftar Surat Keluar</title><style>body{font-family:Arial,sans-serif;margin:25px;color:#111}h2{text-align:center}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #555;padding:8px;font-size:11px;text-align:left}th{background:#eee}@media print{body{margin:10mm}}</style></head><body><h3 style="text-align:center">DAFTAR SURAT KELUAR</h3><table><thead><tr><th>No.</th><th>Nomor Surat</th><th>Tanggal</th><th>Tujuan</th><th>Perihal</th><th>Keterangan</th></tr></thead><tbody>${rows}</tbody></table><script>window.onload=()=>window.print();<\/script></body></html>`);
+w.document.close();
+}
+function drawChart(){
+let c=$('chart'),r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;let z=c.getContext('2d');z.scale(d,d);let w=r.width,h=r.height,counts=Array(12).fill(0),yr=new Date().getFullYear();
+letters.forEach(x=>{let dt=new Date(x.date+'T12:00:00');if(dt.getFullYear()===yr)counts[dt.getMonth()]++;});
+let max=Math.max(4,...counts),L=28,B=28,T=12,pH=h-T-B,pW=w-L-8;z.font='11px Arial';z.strokeStyle='#e2e8f0';
+for(let j=0;j<=4;j++){let y=T+pH-j*pH/4;z.beginPath();z.moveTo(L,y);z.lineTo(w-5,y);z.stroke();z.fillStyle='#64748b';z.fillText(Math.round(max*j/4),2,y+4);}
+let labs=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];let step=pW/12,bw=Math.min(23,step*.58);
+counts.forEach((v,i)=>{let bh=v/max*(pH-4),x=L+i*step+(step-bw)/2,y=T+pH-bh;z.fillStyle='#3182bd';z.fillRect(x,y,bw,bh);z.textAlign='center';z.fillStyle='#64748b';z.fillText(labs[i],x+bw/2,h-8);if(v){z.fillStyle='#174b78';z.fillText(v,x+bw/2,y-4);}});
+}
+function render(){
+let now=new Date(),ym=localDate(now).slice(0,7),yr=String(now.getFullYear());
+$('total').textContent=letters.length;$('monthTotal').textContent=letters.filter(x=>x.date.startsWith(ym)).length;$('yearTotal').textContent=letters.filter(x=>x.date.startsWith(yr)).length;
+let recent=[...letters].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);$('recent').innerHTML='';
+if(!recent.length)$('recent').textContent='Belum ada surat.';
+recent.forEach(x=>{let d=document.createElement('div');d.className='recent';let b=document.createElement('b');b.textContent=x.number;let p=document.createElement('div');p.className='muted';p.textContent=x.subject+' · '+x.date;d.append(b,p);$('recent').append(d);});
+renderList();drawChart();
+}
+addEventListener('resize',()=>{if($('homePage').classList.contains('active'))drawChart();});
+render();
+</script>
+</body>
 </html>tical-align:top;font-size:14px}
 .sign{text-align:right;margin-top:55px}
 @media print{body{margin:20mm}}
