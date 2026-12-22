@@ -371,7 +371,6 @@ return;
 
 const rows=[...letters].sort((a,b)=>a.date.localeCompare(b.date)).map((x,i)=>`
 <tr>
-<td>${i+1}</td>
 <td>${escapeHTML(x.number)}</td>
 <td>${escapeHTML(x.date)}</td>
 <td>${escapeHTML(x.recipient)}</td>
