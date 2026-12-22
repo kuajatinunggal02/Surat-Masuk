@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="id">
 <head>
@@ -10,11 +9,7 @@
 body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
 .side{position:fixed;inset:0 auto 0 0;width:220px;background:#12385d;color:white;padding:22px 14px}
 .brand{font-size:20px;font-weight:bold;margin:0 8px 25px}
-.brand img{
-  width:20px;
-  height:20px;
-  object-fit:contain;
-}
+.brand img{width:20px;height:20px;object-fit:contain}
 .nav button{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border:0;border-radius:8px;background:transparent;color:#e4effa;cursor:pointer}
 .nav button.active,.nav button:hover{background:#28577e}
 .main{margin-left:220px;padding:28px;max-width:1450px}
@@ -44,13 +39,16 @@ textarea{min-height:80px}
 .actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
 .search{margin-bottom:12px}
 .tablewrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:620px}
+table{width:100%;border-collapse:collapse;min-width:700px}
 th,td{text-align:left;padding:10px;border-bottom:1px solid #e2e8f0;font-size:13px}
 th{background:#f7f9fc}
 .empty{padding:25px;text-align:center;color:#64748b}
 .recent{padding:9px 0;border-bottom:1px solid #eee}
 .note{font-size:12px;color:#64748b;margin-top:15px}
-
+.thumb{width:60px;height:60px;object-fit:cover;border-radius:6px;border:1px solid #ddd;cursor:pointer}
+.preview-box{margin-top:8px;display:none}
+.preview-box img{max-width:200px;max-height:150px;border-radius:8px;border:1px solid #ddd;object-fit:cover}
+.file-info{font-size:12px;color:#64748b;margin-top:4px}
 @media(max-width:760px){
 .side{position:static;width:auto;padding:12px}
 .brand{margin:0 0 8px}
@@ -62,7 +60,6 @@ th{background:#f7f9fc}
 .formgrid{grid-template-columns:1fr}
 .full{grid-column:auto}
 }
-
 @media print{
 body{background:white;color:black}
 .side,.top,.actions,.search,.note{display:none!important}
@@ -76,8 +73,7 @@ body{background:white;color:black}
 <body>
 
 <aside class="side">
-<div class="brand">
-<img src="img.png.png"> Surat Keluar KUA Jatinunggal</div>
+<div class="brand"><img src="img.png.png"> Surat Keluar KUA Jatinunggal</div>
 <nav class="nav">
 <button class="active" data-page="home">🏠 Beranda</button>
 <button data-page="input">＋ Input Surat</button>
@@ -86,13 +82,7 @@ body{background:white;color:black}
 </aside>
 
 <main class="main">
-<div class="top">
-<div>
-<h1 id="pageTitle">Beranda</h1>
-<div class="muted">Ringkasan administrasi surat keluar</div>
-</div>
-<span class="muted" id="todayLabel"></span>
-</div>
+<div class="top"><div><h1 id="pageTitle">Beranda</h1><div class="muted">Ringkasan administrasi surat keluar</div></div><span class="muted" id="todayLabel"></span></div>
 
 <section class="page active" id="homePage">
 <div class="stats">
@@ -100,25 +90,10 @@ body{background:white;color:black}
 <div class="card stat"><div class="ico">📅</div><div><strong id="monthTotal">0</strong><span>Surat bulan ini</span></div></div>
 <div class="card stat"><div class="ico">🗂️</div><div><strong id="yearTotal">0</strong><span>Surat tahun ini</span></div></div>
 </div>
-
 <div class="dash">
-<section class="card">
-<h2>Grafik surat keluar per bulan</h2>
-<div class="muted">Jumlah surat yang dicatat pada tahun berjalan</div>
-<canvas id="chart" class="chart"></canvas>
-</section>
-
-<section class="card">
-<h2>Akses cepat</h2>
-<div class="quick">
-<button class="btn" onclick="showPage('input')">＋ Tambahkan surat keluar</button>
-<button class="btn alt" onclick="showPage('list')">☷ Lihat daftar arsip</button>
-</div>
-<h2 style="margin-top:22px">Surat terbaru</h2>
-<div id="recent"></div>
-</section>
-</div>
-<div class="note">Grafik dihitung otomatis dari data surat keluar yang Anda input.</div>
+<section class="card"><h2>Grafik surat keluar per bulan</h2><div class="muted">Jumlah surat yang dicatat pada tahun berjalan</div><canvas id="chart" class="chart"></canvas></section>
+<section class="card"><h2>Akses cepat</h2><div class="quick"><button class="btn" onclick="showPage('input')">＋ Tambahkan surat keluar</button><button class="btn alt" onclick="showPage('list')">☷ Lihat daftar arsip</button></div><h2 style="margin-top:22px">Surat terbaru</h2><div id="recent"></div></section>
+</div><div class="note">Grafik dihitung otomatis dari data surat keluar yang Anda input.</div>
 </section>
 
 <section class="page" id="inputPage">
@@ -126,61 +101,30 @@ body{background:white;color:black}
 <h2 id="formTitle">Form Input Surat Keluar</h2>
 <form id="letterForm">
 <div class="formgrid">
-<div>
-<label>Nomor surat *</label>
-<input id="number" required placeholder="001/ADM/XII/2026">
-</div>
-<div>
-<label>Tanggal surat *</label>
-<input id="date" type="date" required>
-</div>
-<div>
-<label>Tujuan / penerima *</label>
-<input id="recipient" required placeholder="Nama instansi atau penerima">
-</div>
-<div>
-<label>Perihal surat *</label>
-<input id="subject" required placeholder="Perihal surat">
-</div>
+<div><label>Nomor surat *</label><input id="number" required placeholder="001/ADM/XII/2026"></div>
+<div><label>Tanggal surat *</label><input id="date" type="date" required></div>
+<div><label>Tujuan / penerima *</label><input id="recipient" required placeholder="Nama instansi atau penerima"></div>
+<div><label>Perihal surat *</label><input id="subject" required placeholder="Perihal surat"></div>
+<div class="full"><label>Isi ringkas / keterangan</label><textarea id="summary"></textarea></div>
+<div class="full"><label>Nama penandatangan</label><input id="signer" placeholder="Nama pejabat"></div>
 <div class="full">
-<label>Isi ringkas / keterangan</label>
-<textarea id="summary"></textarea>
-</div>
-<div class="full">
-<label>Nama penandatangan</label>
-<input id="signer" placeholder="Nama pejabat">
+<label>Upload Foto / Lampiran (JPG, PNG, WEBP, GIF, PDF)</label>
+<input id="photo" type="file" accept="image/jpeg,image/jpg,image/png,image/webp,image/gif,.pdf,.jpg,.jpeg,.png,.webp,.gif">
+<div class="file-info" id="fileInfo">Maksimal 2MB. JPG / PNG / WEBP disarankan agar tidak berat.</div>
+<div class="preview-box" id="previewBox"><img id="photoPreview" src=""><br><button type="button" class="btn red" id="removePhotoBtn" style="margin-top:6px;padding:6px 10px;font-size:12px">Hapus Foto</button></div>
 </div>
 </div>
-<div class="actions">
-<button class="btn" id="saveBtn">Simpan Surat</button>
-<button class="btn alt" type="button" id="cancelBtn" hidden>Batal</button>
-</div>
+<div class="actions"><button class="btn" id="saveBtn">Simpan Surat</button><button class="btn alt" type="button" id="cancelBtn" hidden>Batal</button></div>
 </form>
 </section>
 </section>
 
 <section class="page" id="listPage">
-<section class="card">
-<h2>Daftar Arsip Surat Keluar</h2>
+<section class="card"><h2>Daftar Arsip Surat Keluar</h2>
 <input class="search" id="search" placeholder="Cari nomor, penerima, atau perihal...">
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>Nomor surat</th>
-<th>Tanggal</th>
-<th>Tujuan</th>
-<th>Perihal</th>
-<th>Aksi</th>
-</tr>
-</thead>
-<tbody id="tableBody"></tbody>
-</table>
-</div>
+<div class="tablewrap"><table><thead><tr><th>No.</th><th>Nomor surat</th><th>Tanggal</th><th>Tujuan</th><th>Perihal</th><th>Foto</th><th>Aksi</th></tr></thead><tbody id="tableBody"></tbody></table></div>
 <div class="empty" id="empty" hidden>Belum ada surat yang tersimpan.</div>
-<div class="actions">
-<button class="btn" onclick="printAllLetters()">Cetak Semua Surat</button>
-</div>
+<div class="actions"><button class="btn" onclick="printAllLetters()">Cetak Semua Surat</button></div>
 </section>
 </section>
 </main>
@@ -188,19 +132,14 @@ body{background:white;color:black}
 <script>
 const KEY='arsipSuratKeluar_v2';
 let letters=[];
-try{
-letters=JSON.parse(localStorage.getItem(KEY)||'[]');
-}catch(e){}
+try{letters=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){}
 let editingId=null;
+let tempPhoto=''; // foto baru yg dipilih
+let tempPhotoName='';
 const $=id=>document.getElementById(id);
-
-function localDate(d){
-return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-}
-
+function localDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
 $('date').value=localDate(new Date());
 $('todayLabel').textContent=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
-
 function showPage(n){
 document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
 $(n+'Page').classList.add('active');
@@ -210,124 +149,95 @@ if(n==='home')drawChart();
 if(n==='list')renderList();
 scrollTo(0,0);
 }
-
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-
-function persist(){
-localStorage.setItem(KEY,JSON.stringify(letters));
-render();
-}
-
+function persist(){localStorage.setItem(KEY,JSON.stringify(letters));render();}
 function resetForm(){
-$('letterForm').reset();
-$('date').value=localDate(new Date());
-editingId=null;
-$('formTitle').textContent='Form Input Surat Keluar';
-$('saveBtn').textContent='Simpan Surat';
-$('cancelBtn').hidden=true;
+$('letterForm').reset();$('date').value=localDate(new Date());editingId=null;tempPhoto='';tempPhotoName='';
+$('formTitle').textContent='Form Input Surat Keluar';$('saveBtn').textContent='Simpan Surat';$('cancelBtn').hidden=true;
+$('previewBox').style.display='none';$('photoPreview').src='';$('fileInfo').textContent='Maksimal 2MB. JPG / PNG / WEBP disarankan agar tidak berat.';
 }
-
 function editLetter(id){
-let x=letters.find(y=>y.id===id);
-if(!x)return;
-editingId=id;
+let x=letters.find(y=>y.id===id);if(!x)return;editingId=id;
 ['number','date','recipient','subject','summary','signer'].forEach(k=>$(k).value=x[k]||'');
-$('formTitle').textContent='Edit Data Surat';
-$('saveBtn').textContent='Simpan Perubahan';
-$('cancelBtn').hidden=false;
-showPage('input');
+tempPhoto=x.photo||'';tempPhotoName=x.photoName||'';
+if(x.photo && x.photo.startsWith('data:image')){$('photoPreview').src=x.photo;$('previewBox').style.display='block';$('fileInfo').textContent='Foto lama: '+(x.photoName||'foto');}else{$('previewBox').style.display='none';}
+$('formTitle').textContent='Edit Data Surat';$('saveBtn').textContent='Simpan Perubahan';$('cancelBtn').hidden=false;showPage('input');
 }
-
+// --- UPLOAD FOTO ---
+$('photo').onchange=e=>{
+let f=e.target.files[0];if(!f)return;
+if(f.size>2*1024*1024){alert('File terlalu besar! Maksimal 2MB. Kompres dulu fotonya.');e.target.value='';return;}
+// Kalau PDF, simpan nama saja, tidak preview gambar
+if(f.type==='application/pdf'){tempPhoto='';tempPhotoName=f.name;$('fileInfo').textContent='File PDF dipilih: '+f.name+' (PDF tidak disimpan gambarnya, hanya nama file)';$('previewBox').style.display='none';return;}
+let r=new FileReader();
+r.onload=ev=>{tempPhoto=ev.target.result;tempPhotoName=f.name;$('photoPreview').src=tempPhoto;$('previewBox').style.display='block';$('fileInfo').textContent='Dipilih: '+f.name+' ('+Math.round(f.size/1024)+' KB)';};
+r.readAsDataURL(f);
+};
+$('removePhotoBtn').onclick=()=>{tempPhoto='';tempPhotoName='';$('photo').value='';$('previewBox').style.display='none';$('fileInfo').textContent='Foto dihapus.';};
 $('letterForm').onsubmit=e=>{
 e.preventDefault();
-let x={
-id:editingId||String(Date.now()),
-...Object.fromEntries(['number','date','recipient','subject','summary','signer'].map(k=>[k,$(k).value.trim()]))
-};
+let x={id:editingId||String(Date.now()),...Object.fromEntries(['number','date','recipient','subject','summary','signer'].map(k=>[k,$(k).value.trim()])),photo:tempPhoto,photoName:tempPhotoName};
 letters=editingId?letters.map(y=>y.id===editingId?x:y):[...letters,x];
-persist();
-resetForm();
-showPage('list');
+try{persist();}catch(err){alert('Penyimpanan penuh! Hapus foto lama atau pakai foto lebih kecil (di bawah 500KB).');return;}
+resetForm();showPage('list');
 };
-
 $('cancelBtn').onclick=resetForm;
 $('search').oninput=renderList;
-
 function renderList(){
 let q=$('search').value.toLowerCase();
 let a=letters.filter(x=>[x.number,x.recipient,x.subject].join(' ').toLowerCase().includes(q)).sort((x,y)=>y.date.localeCompare(x.date));
-$('tableBody').innerHTML='';
-$('empty').hidden=!!a.length;
-
+$('tableBody').innerHTML='';$('empty').hidden=!!a.length;
 a.forEach((x,i)=>{
 let tr=document.createElement('tr');
-[i+1,x.number,x.date,x.recipient,x.subject].forEach(v=>{
+[i+1,x.number,x.date,x.recipient,x.subject].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.append(td);});
+let tdFoto=document.createElement('td');
+if(x.photo && x.photo.startsWith('data:image')){let im=document.createElement('img');im.src=x.photo;im.className='thumb';im.onclick=()=>window.open(x.photo,'_blank');tdFoto.append(im);}
+else if(x.photoName){tdFoto.textContent='📄 '+x.photoName;}else{tdFoto.textContent='-';}
+tr.append(tdFoto);
 let td=document.createElement('td');
-td.textContent=v;
-tr.append(td);
-});
-
-let td=document.createElement('td');
-let ed=document.createElement('button');
-let del=document.createElement('button');
-let pr=document.createElement('button');
-
-ed.className='btn alt';
-ed.textContent='Edit';
-ed.onclick=()=>editLetter(x.id);
-
-del.className='btn red';
-del.textContent='Hapus';
-del.style.marginLeft='5px';
-del.onclick=()=>{
-if(confirm('Hapus surat '+x.number+'?')){
-letters=letters.filter(y=>y.id!==x.id);
-persist();
-}
-};
-
-pr.className='btn';
-pr.textContent='Cetak';
-pr.style.marginLeft='5px';
-pr.onclick=()=>printLetter(x.id);
-
-td.append(ed,del,pr);
-tr.append(td);
-$('tableBody').append(tr);
+let ed=document.createElement('button');let del=document.createElement('button');let pr=document.createElement('button');
+ed.className='btn alt';ed.textContent='Edit';ed.onclick=()=>editLetter(x.id);
+del.className='btn red';del.textContent='Hapus';del.style.marginLeft='5px';del.onclick=()=>{if(confirm('Hapus surat '+x.number+'?')){letters=letters.filter(y=>y.id!==x.id);persist();}};
+pr.className='btn';pr.textContent='Cetak';pr.style.marginLeft='5px';pr.onclick=()=>printLetter(x.id);
+td.append(ed,del,pr);tr.append(td);$('tableBody').append(tr);
 });
 }
-
-function escapeHTML(value){
-return String(value??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-})[c]);
-}
-
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function printLetter(id){
-const x=letters.find(y=>y.id===id);
-if(!x)return;
-
-const w=window.open('','_blank');
-if(!w){
-alert('Izinkan pop-up browser untuk mencetak surat.');
-return;
+const x=letters.find(y=>y.id===id);if(!x)return;
+const w=window.open('','_blank');if(!w){alert('Izinkan pop-up browser untuk mencetak surat.');return;}
+let fotoHTML=x.photo?`<div style="margin-top:15px"><b>Lampiran Foto:</b><br><img src="${x.photo}" style="max-width:400px;max-height:300px;border:1px solid #ccc;margin-top:8px"></div>`:(x.photoName?`<p><b>Lampiran:</b> ${escapeHTML(x.photoName)}</p>`:'');
+w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Cetak Surat ${escapeHTML(x.number)}</title><style>body{font-family:Arial,sans-serif;margin:35px;color:#111}h2{text-align:center;font-size:19px}table{width:100%;border-collapse:collapse;margin-top:25px}td{padding:9px 5px;vertical-align:top;font-size:14px}.sign{text-align:right;margin-top:55px}@media print{body{margin:20mm}}</style></head><body><h2>SURAT KELUAR KANTOR URUSAN AGAMA JATINUNGGAL</h2><hr><table><tr><td width="150">Nomor Surat</td><td>: ${escapeHTML(x.number)}</td></tr><tr><td>Tanggal</td><td>: ${escapeHTML(x.date)}</td></tr><tr><td>Tujuan</td><td>: ${escapeHTML(x.recipient)}</td></tr><tr><td>Perihal</td><td>: ${escapeHTML(x.subject)}</td></tr><tr><td>Keterangan</td><td>: ${escapeHTML(x.summary||'-')}</td></tr></table>${fotoHTML}<div class="sign"><p>Penandatangan,</p><br><br><br><b>${escapeHTML(x.signer||'')}</b></div><script>window.onload=()=>window.print();<\/script></body></html>`);
+w.document.close();
 }
-
-w.document.write(`
-<!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<title>Cetak Surat ${escapeHTML(x.number)}</title>
-<style>
-body{font-family:Arial,sans-serif;margin:35px;color:#111}
-h2{text-align:center;font-size:19px}
-table{width:100%;border-collapse:collapse;margin-top:25px}
-td{padding:9px 5px;vertical-align:top;font-size:14px}
+function printAllLetters(){
+if(!letters.length){alert('Belum ada surat yang tersimpan.');return;}
+const w=window.open('','_blank');if(!w){alert('Izinkan pop-up browser untuk mencetak surat.');return;}
+const rows=[...letters].sort((a,b)=>a.date.localeCompare(b.date)).map((x,i)=>`<tr><td>${i+1}</td><td>${escapeHTML(x.number)}</td><td>${escapeHTML(x.date)}</td><td>${escapeHTML(x.recipient)}</td><td>${escapeHTML(x.subject)}</td><td>${escapeHTML(x.summary||'-')}</td></tr>`).join('');
+w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Daftar Surat Keluar</title><style>body{font-family:Arial,sans-serif;margin:25px;color:#111}h2{text-align:center}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #555;padding:8px;font-size:11px;text-align:left}th{background:#eee}@media print{body{margin:10mm}}</style></head><body><h3 style="text-align:center">DAFTAR SURAT KELUAR</h3><table><thead><tr><th>No.</th><th>Nomor Surat</th><th>Tanggal</th><th>Tujuan</th><th>Perihal</th><th>Keterangan</th></tr></thead><tbody>${rows}</tbody></table><script>window.onload=()=>window.print();<\/script></body></html>`);
+w.document.close();
+}
+function drawChart(){
+let c=$('chart'),r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;let z=c.getContext('2d');z.scale(d,d);let w=r.width,h=r.height,counts=Array(12).fill(0),yr=new Date().getFullYear();
+letters.forEach(x=>{let dt=new Date(x.date+'T12:00:00');if(dt.getFullYear()===yr)counts[dt.getMonth()]++;});
+let max=Math.max(4,...counts),L=28,B=28,T=12,pH=h-T-B,pW=w-L-8;z.font='11px Arial';z.strokeStyle='#e2e8f0';
+for(let j=0;j<=4;j++){let y=T+pH-j*pH/4;z.beginPath();z.moveTo(L,y);z.lineTo(w-5,y);z.stroke();z.fillStyle='#64748b';z.fillText(Math.round(max*j/4),2,y+4);}
+let labs=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];let step=pW/12,bw=Math.min(23,step*.58);
+counts.forEach((v,i)=>{let bh=v/max*(pH-4),x=L+i*step+(step-bw)/2,y=T+pH-bh;z.fillStyle='#3182bd';z.fillRect(x,y,bw,bh);z.textAlign='center';z.fillStyle='#64748b';z.fillText(labs[i],x+bw/2,h-8);if(v){z.fillStyle='#174b78';z.fillText(v,x+bw/2,y-4);}});
+}
+function render(){
+let now=new Date(),ym=localDate(now).slice(0,7),yr=String(now.getFullYear());
+$('total').textContent=letters.length;$('monthTotal').textContent=letters.filter(x=>x.date.startsWith(ym)).length;$('yearTotal').textContent=letters.filter(x=>x.date.startsWith(yr)).length;
+let recent=[...letters].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);$('recent').innerHTML='';
+if(!recent.length)$('recent').textContent='Belum ada surat.';
+recent.forEach(x=>{let d=document.createElement('div');d.className='recent';let b=document.createElement('b');b.textContent=x.number;let p=document.createElement('div');p.className='muted';p.textContent=x.subject+' · '+x.date;d.append(b,p);$('recent').append(d);});
+renderList();drawChart();
+}
+addEventListener('resize',()=>{if($('homePage').classList.contains('active'))drawChart();});
+render();
+</script>
+</body>
+</html>tical-align:top;font-size:14px}
 .sign{text-align:right;margin-top:55px}
 @media print{body{margin:20mm}}
 </style>
