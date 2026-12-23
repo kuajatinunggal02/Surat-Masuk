@@ -211,20 +211,21 @@ w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><ti
 .kop-surat{
   display:flex;
   align-items:center;
-  gap:14px;
-  padding:10px 10px 6px;
+  justify-content:center; /* biar logo + teks di tengah bareng */
+  gap:8px; /* tadinya 14px, ini yg bikin jauh */
+  padding:8px 0 4px;
   font-family: "Times New Roman", Times, serif;
   color:#000;
 }
 .kop-logo{
-  width:78px;
+  width:72px;
   height:auto;
   flex-shrink:0;
 }
 .kop-teks{
-  flex:1;
+  flex:none; /* HAPUS flex:1 nya, ini penyebabnya */
   text-align:center;
-  line-height:1.25;
+  line-height:1.2;
 }
 .kop-teks .baris1{
   font-size:17px;
