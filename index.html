@@ -49,6 +49,17 @@ th{background:#f7f9fc}
 .preview-box{margin-top:8px;display:none}
 .preview-box img{max-width:200px;max-height:150px;border-radius:8px;border:1px solid #ddd;object-fit:cover}
 .file-info{font-size:12px;color:#64748b;margin-top:4px}
+.admin-badge{background:#22c55e;color:#fff;font-size:11px;padding:4px 8px;border-radius:20px;font-weight:bold}
+.login-overlay{position:fixed;inset:0;background:#12385d;display:flex;align-items:center;justify-content:center;z-index:999;padding:16px}
+.login-box{background:#fff;width:100%;max-width:380px;border-radius:16px;padding:28px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.login-box h2{margin:8px 0 4px}
+.login-box p{color:#64748b;font-size:13px;margin:0 0 18px}
+.login-box input{text-align:center}
+.login-error{color:#b42318;font-size:13px;min-height:18px;margin-top:8px}
+.login-hint{font-size:12px;color:#64748b;margin-top:14px;background:#f1f5f9;padding:10px;border-radius:8px}
+.pass-wrap{position:relative;display:flex;align-items:center}
+.pass-wrap input{padding-right:44px}
+.eye-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#fff;font-size:18px;cursor:pointer;padding:6px 8px;border-radius:6px;z-index:2}
 @media(max-width:760px){
 .side{position:static;width:auto;padding:12px}
 .brand{margin:0 0 8px}
@@ -64,7 +75,7 @@ th{background:#f7f9fc}
 body{background:white;color:black}
 .side,.top,.actions,.search,.note{display:none!important}
 .main{margin:0;padding:0;max-width:none}
-#homePage,#inputPage{display:none!important}
+#homePage,#inputPage,#adminPage{display:none!important}
 #listPage{display:block!important}
 .card{box-shadow:none;border:0}
 }
@@ -72,12 +83,31 @@ body{background:white;color:black}
 </head>
 <body>
 
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-box">
+    <div style="font-size:42px">🔒</div>
+    <h2>Login Admin</h2>
+    <p>Arsip Surat Keluar<br>KUA Jatinunggal</p>
+    <form id="loginForm">
+      <label style="text-align:left">Username</label>
+      <input id="loginUser" placeholder="admin" autocomplete="username">
+      <label style="text-align:left">Password</label>
+      <div class="pass-wrap"><input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password"><button type="button" class="eye-btn" onclick="togglePass('loginPass',this)">🙈</button></div>
+      <div class="login-error" id="loginError"></div>
+      <button class="btn" type="submit" style="width:100%;margin-top:8px">Masuk Sebagai Admin</button>
+    </form>
+  </div>
+</div>
+
 <aside class="side">
 <div class="brand"><img src="img.png.png"> Surat Keluar KUA Jatinunggal</div>
+<div style="margin:0 8px 12px"><span class="admin-badge">● ADMIN: <span id="adminName">admin</span></span></div>
 <nav class="nav">
 <button class="active" data-page="home">🏠 Beranda</button>
 <button data-page="input">＋ Input Surat</button>
 <button data-page="list">☷ Daftar Surat</button>
+<button data-page="admin">⚙️ Admin</button>
+<button id="logoutBtn" style="background:#b42318;color:#fff">🚪 Logout</button>
 </nav>
 </aside>
 
@@ -127,16 +157,82 @@ body{background:white;color:black}
 <div class="actions"><button class="btn" onclick="printAllLetters()">Cetak Semua Surat</button></div>
 </section>
 </section>
+
+<section class="page" id="adminPage">
+<section class="card"><h2>⚙️ Pengaturan Admin</h2>
+<p class="muted">Hanya admin yang login bisa membuka halaman ini. Semua aksi di bawah butuh konfirmasi.</p>
+<div class="formgrid">
+<div><label>Username Admin Baru</label><input id="newUser" placeholder="admin"></div>
+<div><label>Password Baru</label><div class="pass-wrap"><input id="newPass" type="password" placeholder="Minimal 6 karakter"><button type="button" class="eye-btn" onclick="togglePass('newPass',this)">👁️</button></div></div>
+<div class="full"><button class="btn" type="button" id="saveAdminBtn">Simpan Username & Password Baru</button></div>
+</div>
+<hr style="margin:22px 0">
+<h2>Data Arsip</h2>
+<p class="muted">Total data tersimpan: <b id="adminTotal">0</b> surat</p>
+<div class="actions">
+<button class="btn alt" onclick="exportData()">⬇️ Export Backup (JSON)</button>
+<button class="btn red" onclick="deleteAllData()">🗑️ Hapus Semua Data</button>
+</div>
+<div class="note">Backup: file JSON berisi semua surat (tanpa foto PDF, foto gambar ikut tersimpan). Simpan file ini di tempat aman.</div>
+</section>
+</section>
 </main>
 
 <script>
 const KEY='arsipSuratKeluar_v2';
+const ADMIN_KEY='arsipAdmin_v1';
+const SESSION_KEY='arsipAdminSession';
 let letters=[];
 try{letters=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){}
 let editingId=null;
-let tempPhoto=''; // foto baru yg dipilih
+let tempPhoto='';
 let tempPhotoName='';
 const $=id=>document.getElementById(id);
+function togglePass(id,btn){
+  const inp=$(id);
+  const show=inp.type==='password';
+  inp.type=show?'text':'password';
+  if(btn)btn.textContent=show?'👁️':'🙈';
+}
+function getAdmin(){try{return JSON.parse(localStorage.getItem(ADMIN_KEY)||'{"user":"admin","pass":"admin123"}');}catch(e){return {user:'admin',pass:'admin123'};}}
+function checkLogin(){
+  if(sessionStorage.getItem(SESSION_KEY)==='1'){
+    $('loginOverlay').style.display='none';
+    $('adminName').textContent=getAdmin().user;
+  } else {
+    $('loginOverlay').style.display='flex';
+  }
+}
+$('loginForm').onsubmit=e=>{
+  e.preventDefault();
+  const a=getAdmin();
+  if($('loginUser').value.trim()===a.user && $('loginPass').value===a.pass){
+    sessionStorage.setItem(SESSION_KEY,'1');
+    $('loginError').textContent='';
+    checkLogin();
+  } else {
+    $('loginError').textContent='Username atau password salah!';
+  }
+};
+$('logoutBtn').onclick=()=>{if(confirm('Logout dari Admin?')){sessionStorage.removeItem(SESSION_KEY);location.reload();}};
+$('saveAdminBtn').onclick=()=>{
+  const u=$('newUser').value.trim(), p=$('newPass').value;
+  if(!u||p.length<6){alert('Username wajib diisi & password minimal 6 karakter.');return;}
+  if(!confirm('Ganti username & password admin? Anda harus login ulang.'))return;
+  localStorage.setItem(ADMIN_KEY,JSON.stringify({user:u,pass:p}));
+  sessionStorage.removeItem(SESSION_KEY);
+  alert('Berhasil! Silakan login dengan akun baru.');
+  location.reload();
+};
+function exportData(){
+  const blob=new Blob([JSON.stringify(letters,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-arsip-surat.json';a.click();
+}
+function deleteAllData(){
+  if(!confirm('HAPUS SEMUA '+letters.length+' surat? Tidak bisa dibatalkan!'))return;
+  if(prompt('Ketik HAPUS untuk konfirmasi:')!=='HAPUS')return;
+  letters=[];persist();alert('Semua data dihapus.');
+}
 function localDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
 $('date').value=localDate(new Date());
 $('todayLabel').textContent=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
@@ -144,12 +240,13 @@ function showPage(n){
 document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
 $(n+'Page').classList.add('active');
 document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===n));
-$('pageTitle').textContent={home:'Beranda',input:'Input Surat Keluar',list:'Daftar Surat Keluar'}[n];
+$('pageTitle').textContent={home:'Beranda',input:'Input Surat Keluar',list:'Daftar Surat Keluar',admin:'Admin'}[n];
 if(n==='home')drawChart();
 if(n==='list')renderList();
+if(n==='admin')$('adminTotal').textContent=letters.length;
 scrollTo(0,0);
 }
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.page)b.onclick=()=>showPage(b.dataset.page);});
 function persist(){localStorage.setItem(KEY,JSON.stringify(letters));render();}
 function resetForm(){
 $('letterForm').reset();$('date').value=localDate(new Date());editingId=null;tempPhoto='';tempPhotoName='';
@@ -163,11 +260,9 @@ tempPhoto=x.photo||'';tempPhotoName=x.photoName||'';
 if(x.photo && x.photo.startsWith('data:image')){$('photoPreview').src=x.photo;$('previewBox').style.display='block';$('fileInfo').textContent='Foto lama: '+(x.photoName||'foto');}else{$('previewBox').style.display='none';}
 $('formTitle').textContent='Edit Data Surat';$('saveBtn').textContent='Simpan Perubahan';$('cancelBtn').hidden=false;showPage('input');
 }
-// --- UPLOAD FOTO ---
 $('photo').onchange=e=>{
 let f=e.target.files[0];if(!f)return;
 if(f.size>2*1024*1024){alert('File terlalu besar! Maksimal 2MB. Kompres dulu fotonya.');e.target.value='';return;}
-// Kalau PDF, simpan nama saja, tidak preview gambar
 if(f.type==='application/pdf'){tempPhoto='';tempPhotoName=f.name;$('fileInfo').textContent='File PDF dipilih: '+f.name+' (PDF tidak disimpan gambarnya, hanya nama file)';$('previewBox').style.display='none';return;}
 let r=new FileReader();
 r.onload=ev=>{tempPhoto=ev.target.result;tempPhotoName=f.name;$('photoPreview').src=tempPhoto;$('previewBox').style.display='block';$('fileInfo').textContent='Dipilih: '+f.name+' ('+Math.round(f.size/1024)+' KB)';};
@@ -210,74 +305,21 @@ let fotoHTML=x.photo?`<div style="margin-top:15px"><b>Lampiran Foto:</b><br><img
 w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Cetak Surat ${escapeHTML(x.number)}</title><style>
 *{box-sizing:border-box}
 body{margin:0;background:#e5e5e5;font-family:"Times New Roman",Times,serif;display:flex;justify-content:center;padding:20px 10px}
-.kertas-a4{
-  width:210mm;
-  min-height:297mm;
-  height:297mm;
-  background:#fff;
-  padding:15mm 20mm;
-  box-shadow:0 0 10px rgba(0,0,0,.25);
-}
-.pembungkus{
-  width:100%;
-}
-.kop-surat{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:8px 0 4px;
-  color:#000;
-  width:100%;
-}
-.kop-logo{
-  width:72px;
-  height:auto;
-  flex-shrink:0;
-}
-.kop-teks{
-  flex:1;
-  text-align:center;
-  line-height:1.2;
-}
+.kertas-a4{width:210mm;min-height:297mm;height:297mm;background:#fff;padding:15mm 20mm;box-shadow:0 0 10px rgba(0,0,0,.25)}
+.pembungkus{width:100%}
+.kop-surat{display:flex;align-items:center;gap:10px;padding:8px 0 4px;color:#000;width:100%}
+.kop-logo{width:72px;height:auto;flex-shrink:0}
+.kop-teks{flex:1;text-align:center;line-height:1.2}
 .kop-teks .baris1{font-size:22px;font-weight:bold;letter-spacing:.2px}
 .kop-teks .baris2{font-size:19px;font-weight:bold}
 .kop-teks .baris3{font-size:14px;font-weight:bold}
 .kop-teks .baris4{font-size:15px;margin-top:2px}
-.kop-garis{
-  height:4px;
-  background:#000;
-  margin:4px 0 14px;
-  width:100%;
-}
-.isi-surat{
-  width:100%;
-  font-size:14px;
-  line-height:1.6;
-  text-align:justify;
-}
+.kop-garis{height:4px;background:#000;margin:4px 0 14px;width:100%}
+.isi-surat{width:100%;font-size:14px;line-height:1.6;text-align:justify}
 .isi-surat p{margin:0 0 10px}
 .isi-surat p:last-child{margin-bottom:0}
-@media print{
-  body{background:#fff;padding:0;display:block}
-  .kertas-a4{width:210mm;height:297mm;box-shadow:none;margin:0}
-  @page{size:A4;margin:0}
-}
-</style>
-</head>
-<body>
-<div class="kertas-a4">
-  <div class="pembungkus">
-    <div class="kop-surat">
-      <img src="img.png.png" class="kop-logo">
-      <div class="kop-teks">
-        <div class="baris1">KEMENTERIAN AGAMA REPUBLIK INDONESIA</div>
-        <div class="baris2">KANTOR KEMENTERIAN AGAMA KABUPATEN SUMEDANG</div>
-        <div class="baris2">KANTOR URUSAN AGAMA KECAMATAN JATINUNGGAL</div>
-        <div class="baris4">Jl. Raya Wado-Kirisik KM.05 Jatinunggal - Sumedang</div>
-      </div>
-    </div>
-    <div class="kop-garis"></div>
-<hr><table><tr><td width="150">Nomor Surat</td><td>: ${escapeHTML(x.number)}</td></tr><tr><td>Tanggal</td><td>: ${escapeHTML(x.date)}</td></tr><tr><td>Tujuan</td><td>: ${escapeHTML(x.recipient)}</td></tr><tr><td>Perihal</td><td>: ${escapeHTML(x.subject)}</td></tr><tr><td>Keterangan</td><td>: ${escapeHTML(x.summary||'-')}</td></tr></table>${fotoHTML}<div class="sign"><p>Penandatangan,</p><br><br><br><b>${escapeHTML(x.signer||'')}</b></div><script>window.onload=()=>window.print();<\/script></body></html>`);
+@media print{body{background:#fff;padding:0;display:block}.kertas-a4{width:210mm;height:297mm;box-shadow:none;margin:0}@page{size:A4;margin:0}}
+</style></head><body><div class="kertas-a4"><div class="pembungkus"><div class="kop-surat"><img src="img.png.png" class="kop-logo"><div class="kop-teks"><div class="baris1">KEMENTERIAN AGAMA REPUBLIK INDONESIA</div><div class="baris2">KANTOR KEMENTERIAN AGAMA KABUPATEN SUMEDANG</div><div class="baris2">KANTOR URUSAN AGAMA KECAMATAN JATINUNGGAL</div><div class="baris4">Jl. Raya Wado-Kirisik KM.05 Jatinunggal - Sumedang</div></div></div><div class="kop-garis"></div><hr><table><tr><td width="150">Nomor Surat</td><td>: ${escapeHTML(x.number)}</td></tr><tr><td>Tanggal</td><td>: ${escapeHTML(x.date)}</td></tr><tr><td>Tujuan</td><td>: ${escapeHTML(x.recipient)}</td></tr><tr><td>Perihal</td><td>: ${escapeHTML(x.subject)}</td></tr><tr><td>Keterangan</td><td>: ${escapeHTML(x.summary||'-')}</td></tr></table>${fotoHTML}<div class="sign"><p>Penandatangan,</p><br><br><br><b>${escapeHTML(x.signer||'')}</b></div><script>window.onload=()=>window.print();<\/script></body></html>`);
 w.document.close();
 }
 function printAllLetters(){
@@ -304,6 +346,7 @@ recent.forEach(x=>{let d=document.createElement('div');d.className='recent';let 
 renderList();drawChart();
 }
 addEventListener('resize',()=>{if($('homePage').classList.contains('active'))drawChart();});
+checkLogin();
 render();
 </script>
 </body>
