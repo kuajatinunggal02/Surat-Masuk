@@ -208,60 +208,71 @@ const x=letters.find(y=>y.id===id);if(!x)return;
 const w=window.open('','_blank');if(!w){alert('Izinkan pop-up browser untuk mencetak surat.');return;}
 let fotoHTML=x.photo?`<div style="margin-top:15px"><b>Lampiran Foto:</b><br><img src="${x.photo}" style="max-width:400px;max-height:300px;border:1px solid #ccc;margin-top:8px"></div>`:(x.photoName?`<p><b>Lampiran:</b> ${escapeHTML(x.photoName)}</p>`:'');
 w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Cetak Surat ${escapeHTML(x.number)}</title><style>
-*{box-sizing:border-box}
-body{margin:0;background:#e5e5e5;font-family:"Times New Roman",Times,serif;display:flex;justify-content:center;padding:20px 10px}
-.kertas-a4{
-  width:210mm;
-  min-height:297mm;
-  background:#fff;
-  padding:15mm 20mm 15mm 20mm;
-  box-shadow:0 0 10px rgba(0,0,0,.25);
-}
+.kop-surat{
 .kop-surat{
   display:flex;
   align-items:center;
-  gap:10px;
-  width:100%;
-  margin:0;
-  padding:0;
+  justify-content:center; /* biar logo + teks di tengah bareng */
+  gap:8px; /* tadinya 14px, ini yg bikin jauh */
+  padding:8px 0 4px;
+  font-family: "Times New Roman", Times, serif;
+  color:#000;
 }
-.kop-logo{width:72px;height:auto;flex-shrink:0}
+.kop-logo{
+  width:72px;
+  height:auto;
+  flex-shrink:0;
+}
 .kop-teks{
-  text-align:left;
-  line-height:1.25;
+  flex:none; /* HAPUS flex:1 nya, ini penyebabnya */
+  text-align:center;
+  line-height:1.2;
 }
-.kop-teks .baris1{font-size:16px;font-weight:bold}
-.kop-teks .baris2{font-size:14px;font-weight:bold}
-.kop-teks .baris3{font-size:11px;font-weight:bold}
+.kop-teks .baris1{
+  font-size:17px;
+  font-weight:bold;
+  letter-spacing:0.5px;
+}
+.kop-teks .baris2{
+  font-size:15px;
+  font-weight:bold;
+}
+.kop-teks .baris3{
+  font-size:12px;
+  font-weight:bold;
+}
+.kop-teks .baris4{
+  font-size:13px;
+  margin-top:2px;
+}
+/* Garis tebal di bawah kop */
 .kop-garis{
-  height:3px;background:#000;
-  margin:8px 0 16px;
-  width:100%;
+  height:4px;
+  background:#000;
+  border-top:1px solid #000;
+  margin:4px 0 16px;
 }
-.isi-surat{
-  width:100%;
-  font-size:14px;
-  line-height:1.6;
-  text-align:justify;
-}
-.isi-surat p{margin:0 0 10px}
+
 @media print{
-  body{background:#fff;padding:0;display:block}
-  .kertas-a4{width:auto;min-height:auto;box-shadow:none;margin:0}
-  @page{size:A4;margin:0}
+  .kop-surat{padding-top:0}
 }
-</style>
-</head>
-<body>
-<div class="kertas-a4">
-  <div class="kop-surat">
-    <img src="logo-kemenag.png" class="kop-logo">
-    <div class="kop-teks">
-      <div class="baris1">KEMENTERIAN AGAMA REPUBLIK INDONESIA</div>
-      <div class="baris2">KANTOR KEMENTERIAN AGAMA KABUPATEN SUMEDANG</div>
-      <div class="baris2">KANTOR URUSAN AGAMA KECAMATAN JATINUNGGAL</div>
-      <div class="baris3">Jl. Raya Wado-kirisik Jatinunggal - Sumedang</div>
-    </div>
+
+/* Biar rapi di HP */
+@media(max-width:600px){
+  .kop-logo{width:55px}
+  .kop-teks .baris1{font-size:13px}
+  .kop-teks .baris2{font-size:11.5px}
+  .kop-teks .baris4{font-size:11px}
+}
+</style></head><body><div class="kop-surat">
+  <img src="logo-kemenag.png" alt="Logo Kemenag" class="kop-logo">
+
+  <div class="kop-teks">
+    <div class="baris1">KEMENTERIAN AGAMA REPUBLIK INDONESIA</div>
+    <div class="baris2">KANTOR URUSAN AGAMA KECAMATAN JATINUNGGAL</div>
+    <div class="baris3">Jl. Wado-Kirisik Km.05 Kec. Jatinunggal Kab. Sunedang</div>
+  </div>
+</div>
 <div class="kop-garis"></div>
 <hr><table><tr><td width="150">Nomor Surat</td><td>: ${escapeHTML(x.number)}</td></tr><tr><td>Tanggal</td><td>: ${escapeHTML(x.date)}</td></tr><tr><td>Tujuan</td><td>: ${escapeHTML(x.recipient)}</td></tr><tr><td>Perihal</td><td>: ${escapeHTML(x.subject)}</td></tr><tr><td>Keterangan</td><td>: ${escapeHTML(x.summary||'-')}</td></tr></table>${fotoHTML}<div class="sign"><p>Penandatangan,</p><br><br><br><b>${escapeHTML(x.signer||'')}</b></div><script>window.onload=()=>window.print();<\/script></body></html>`);
 w.document.close();
