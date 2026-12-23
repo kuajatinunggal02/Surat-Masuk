@@ -207,7 +207,72 @@ function printLetter(id){
 const x=letters.find(y=>y.id===id);if(!x)return;
 const w=window.open('','_blank');if(!w){alert('Izinkan pop-up browser untuk mencetak surat.');return;}
 let fotoHTML=x.photo?`<div style="margin-top:15px"><b>Lampiran Foto:</b><br><img src="${x.photo}" style="max-width:400px;max-height:300px;border:1px solid #ccc;margin-top:8px"></div>`:(x.photoName?`<p><b>Lampiran:</b> ${escapeHTML(x.photoName)}</p>`:'');
-w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Cetak Surat ${escapeHTML(x.number)}</title><style>body{font-family:Arial,sans-serif;margin:35px;color:#111}h2{text-align:center;font-size:19px}img{width:20px;height:20px;object-fit:contain}table{width:100%;border-collapse:collapse;margin-top:25px}td{padding:9px 5px;vertical-align:top;font-size:14px}.sign{text-align:right;margin-top:55px}@media print{body{margin:20mm}}</style></head><body><h2><img src="img.png.png">SURAT KELUAR KANTOR URUSAN AGAMA JATINUNGGAL</h2><hr><table><tr><td width="150">Nomor Surat</td><td>: ${escapeHTML(x.number)}</td></tr><tr><td>Tanggal</td><td>: ${escapeHTML(x.date)}</td></tr><tr><td>Tujuan</td><td>: ${escapeHTML(x.recipient)}</td></tr><tr><td>Perihal</td><td>: ${escapeHTML(x.subject)}</td></tr><tr><td>Keterangan</td><td>: ${escapeHTML(x.summary||'-')}</td></tr></table>${fotoHTML}<div class="sign"><p>Penandatangan,</p><br><br><br><b>${escapeHTML(x.signer||'')}</b></div><script>window.onload=()=>window.print();<\/script></body></html>`);
+w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Cetak Surat ${escapeHTML(x.number)}</title><style>
+.kop-surat{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:10px 10px 6px;
+  font-family: "Times New Roman", Times, serif;
+  color:#000;
+}
+.kop-logo{
+  width:78px;
+  height:auto;
+  flex-shrink:0;
+}
+.kop-teks{
+  flex:1;
+  text-align:center;
+  line-height:1.25;
+}
+.kop-teks .baris1{
+  font-size:17px;
+  font-weight:bold;
+  letter-spacing:0.5px;
+}
+.kop-teks .baris2{
+  font-size:15px;
+  font-weight:bold;
+}
+.kop-teks .baris3{
+  font-size:12px;
+  font-weight:bold;
+}
+.kop-teks .baris4{
+  font-size:13px;
+  margin-top:2px;
+}
+/* Garis tebal di bawah kop */
+.kop-garis{
+  height:4px;
+  background:#000;
+  border-top:1px solid #000;
+  margin:4px 0 16px;
+}
+
+@media print{
+  .kop-surat{padding-top:0}
+}
+
+/* Biar rapi di HP */
+@media(max-width:600px){
+  .kop-logo{width:55px}
+  .kop-teks .baris1{font-size:13px}
+  .kop-teks .baris2{font-size:11.5px}
+  .kop-teks .baris4{font-size:11px}
+}
+</style></head><body><div class="kop-surat">
+  <img src="logo-kemenag.png" alt="Logo Kemenag" class="kop-logo">
+
+  <div class="kop-teks">
+    <div class="baris1">KEMENTERIAN AGAMA REPUBLIK INDONESIA</div>
+    <div class="baris2">KANTOR URUSAN AGAMA KECAMATAN JATINUNGGAL</div>
+    <div class="baris3">Jl. Wado-Kirisik Km.05 Kec. Jatinunggal Kab. Sunedang</div>
+  </div>
+</div>
+<div class="kop-garis"></div>
+<hr><table><tr><td width="150">Nomor Surat</td><td>: ${escapeHTML(x.number)}</td></tr><tr><td>Tanggal</td><td>: ${escapeHTML(x.date)}</td></tr><tr><td>Tujuan</td><td>: ${escapeHTML(x.recipient)}</td></tr><tr><td>Perihal</td><td>: ${escapeHTML(x.subject)}</td></tr><tr><td>Keterangan</td><td>: ${escapeHTML(x.summary||'-')}</td></tr></table>${fotoHTML}<div class="sign"><p>Penandatangan,</p><br><br><br><b>${escapeHTML(x.signer||'')}</b></div><script>window.onload=()=>window.print();<\/script></body></html>`);
 w.document.close();
 }
 function printAllLetters(){
