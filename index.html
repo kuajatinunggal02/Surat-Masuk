@@ -8,8 +8,8 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
 .side{position:fixed;inset:0 auto 0 0;width:220px;background:#12385d;color:white;padding:22px 14px}
-.brand{font-size:20px;font-weight:bold;margin:0 8px 25px}
-.brand img{width:25px;height:25px;object-fit:contain}
+.brand{font-size:18px;font-weight:bold;margin:0 8px 25px;display:flex;align-items:center;gap:10px;line-height:1.25}
+.brand img{width:44px;height:44px;object-fit:contain;flex-shrink:0}
 .nav button{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border:0;border-radius:8px;background:transparent;color:#e4effa;cursor:pointer}
 .nav button.active,.nav button:hover{background:#28577e}
 .main{margin-left:220px;padding:28px;max-width:1450px}
@@ -307,9 +307,9 @@ w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><ti
 body{margin:0;background:#e5e5e5;font-family:"Times New Roman",Times,serif;display:flex;justify-content:center;padding:20px 10px}
 .kertas-a4{width:210mm;min-height:297mm;height:297mm;background:#fff;padding:15mm 20mm;box-shadow:0 0 10px rgba(0,0,0,.25)}
 .pembungkus{width:100%}
-.kop-surat{display:flex;align-items:center;gap:10px;padding:8px 0 4px;color:#000;width:100%}
-.kop-logo{width:68px;height:auto;flex-shrink:0}
-.kop-teks{flex:1;text-align:center;line-height:1.2}
+.kop-surat{display:flex;align-items:stretch;gap:12px;padding:8px 0 4px;color:#000;width:100%}
+.kop-logo{width:95px;height:100%;max-height:110px;object-fit:contain;flex-shrink:0;align-self:center}
+.kop-teks{flex:1;text-align:center;line-height:1.2;display:flex;flex-direction:column;justify-content:center}
 .kop-teks .baris1{font-size:22px;font-weight:bold;letter-spacing:.2px}
 .kop-teks .baris2{font-size:19px;font-weight:bold}
 .kop-teks .baris3{font-size:14px;font-weight:bold}
