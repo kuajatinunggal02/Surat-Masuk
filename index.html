@@ -469,9 +469,6 @@ admin
 <button data-page="admin">
 ⚙️ Admin
 </button>
-<button id="logoutBtn" style="background:#b42318;color:#fff">
-🚪 Logout
-</button>
 </nav>
 </aside>
 <main class="main">
@@ -525,6 +522,32 @@ Surat bulan ini
 </strong>
 <span>
 Surat tahun ini
+</span>
+</div>
+</div>
+<div class="card stat">
+<div class="ico">
+🟢
+</div>
+<div>
+<strong id="onlineTotal">
+0
+</strong>
+<span>
+Online sekarang
+</span>
+</div>
+</div>
+<div class="card stat">
+<div class="ico">
+👥
+</div>
+<div>
+<strong id="visitorTotal">
+0
+</strong>
+<span>
+Total pengunjung
 </span>
 </div>
 </div>
@@ -757,6 +780,23 @@ Hanya admin yang login bisa membuka halaman ini. Semua aksi di bawah butuh konfi
 <div class="formgrid">
 <div>
 <label>
+Username Lama *
+</label>
+<input id="oldUser" placeholder="Username lama">
+</div>
+<div>
+<label>
+Password Lama *
+</label>
+<div class="pass-wrap">
+<input id="oldPass" type="password" placeholder="Password lama">
+<button type="button" class="eye-btn" onclick="togglePass('oldPass',this)">
+👁️
+</button>
+</div>
+</div>
+<div>
+<label>
 Username Admin Baru
 </label>
 <input id="newUser" placeholder="admin">
@@ -796,9 +836,21 @@ surat
 <button class="btn red" onclick="deleteAllData()">
 🗑️ Hapus Semua Data
 </button>
+<button class="btn red" id="logoutBtn">
+🚪 Logout
+</button>
 </div>
 <div class="note">
 Data sekarang tersimpan di Firebase dan sama di semua perangkat.
+</div>
+<hr style="margin:22px 0">
+<h2>
+📱 Perangkat Pengunjung
+</h2>
+<p class="muted">
+Perangkat yang pernah membuka website ini.
+</p>
+<div id="deviceList">
 </div>
 </section>
 </section>
@@ -826,12 +878,99 @@ const SESSION_KEY = 'arsipAdminSession';
 const MIGRASI_KEY = 'arsipMigrasiFirebase_v1';
 let letters = [];
 let masuk = [];
+let perangkat = [];
 let jenis = 'keluar';
 let daftarJenis = 'keluar';
 let editingId = null;
 let tempPhoto = '';
 let tempPhotoName = '';
 const $ = id => document.getElementById(id);
+let deviceId = localStorage.getItem('arsipDeviceId');
+if (!deviceId) {
+deviceId = 'dev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+localStorage.setItem('arsipDeviceId', deviceId);
+}
+function namaPerangkat() {
+let ua = navigator.userAgent;
+let os = 'Perangkat lain';
+if (ua.includes('Android')) {
+os = 'Android';
+} else if (ua.includes('iPhone')) {
+os = 'iPhone';
+} else if (ua.includes('iPad')) {
+os = 'iPad';
+} else if (ua.includes('Windows')) {
+os = 'Windows';
+} else if (ua.includes('Mac')) {
+os = 'Mac';
+}
+let browser = 'Browser lain';
+if (ua.includes('Edg')) {
+browser = 'Edge';
+} else if (ua.includes('Chrome')) {
+browser = 'Chrome';
+} else if (ua.includes('Firefox')) {
+browser = 'Firefox';
+} else if (ua.includes('Safari')) {
+browser = 'Safari';
+}
+return os + ' · ' + browser;
+}
+async function catatPerangkat() {
+await db.collection('perangkat').doc(deviceId).set({
+id: deviceId,
+nama: namaPerangkat(),
+terakhir: Date.now(),
+userAgent: navigator.userAgent
+}, {
+merge: true
+});
+}
+async function catatKunjungan() {
+if (sessionStorage.getItem('arsipKunjungan') === '1') {
+return;
+}
+sessionStorage.setItem('arsipKunjungan', '1');
+await db.collection('kunjungan').add({
+deviceId: deviceId,
+nama: namaPerangkat(),
+waktu: Date.now()
+});
+await db.collection('perangkat').doc(deviceId).set({
+id: deviceId,
+nama: namaPerangkat(),
+terakhir: Date.now(),
+jumlah: firebase.firestore.FieldValue.increment(1)
+}, {
+merge: true
+});
+}
+function renderPerangkat() {
+let ayeuna = Date.now();
+let online = perangkat.filter(x => ayeuna - x.terakhir < 60000);
+$('onlineTotal').textContent = online.length;
+$('visitorTotal').textContent = perangkat.length;
+let list = [...perangkat];
+list.sort((a, b) => b.terakhir - a.terakhir);
+$('deviceList').innerHTML = '';
+if (!list.length) {
+$('deviceList').textContent = 'Belum ada perangkat tercatat.';
+return;
+}
+list.forEach(x => {
+let d = document.createElement('div');
+d.className = 'recent';
+let b = document.createElement('b');
+let status = ayeuna - x.terakhir < 60000 ? '🟢 Online' : '⚪ Offline';
+b.textContent = x.nama + ' · ' + status;
+let p = document.createElement('div');
+p.className = 'muted';
+let waktu = new Date(x.terakhir).toLocaleString('id-ID');
+p.textContent = 'Terakhir asup: ' + waktu + ' · Jumlah asup: ' + (x.jumlah || 1) + ' kali';
+d.append(b, p);
+$('deviceList').append(d);
+});
+}
 function togglePass(id, btn) {
 const inp = $(id);
 const show = inp.type === 'password';
@@ -876,6 +1015,13 @@ location.reload();
 }
 };
 $('saveAdminBtn').onclick = () => {
+const lama = getAdmin();
+const ou = $('oldUser').value.trim();
+const op = $('oldPass').value;
+if (ou !== lama.user || op !== lama.pass) {
+alert('Username atau password lama salah! Tidak bisa mengganti.');
+return;
+}
 const u = $('newUser').value.trim();
 const p = $('newPass').value;
 if (!u || p.length < 6) {
@@ -969,6 +1115,7 @@ setDaftar(daftarJenis);
 }
 if (n === 'admin') {
 $('adminTotal').textContent = letters.length + masuk.length;
+renderPerangkat();
 }
 scrollTo(0, 0);
 }
@@ -1423,6 +1570,12 @@ render();
 }, err => {
 alert('Gagal membaca Firebase: ' + err.message);
 });
+db.collection('perangkat').onSnapshot(snapshot => {
+perangkat = snapshot.docs.map(doc => doc.data());
+renderPerangkat();
+}, err => {
+alert('Gagal membaca perangkat: ' + err.message);
+});
 addEventListener('resize', () => {
 if ($('homePage').classList.contains('active')) {
 drawChart();
@@ -1432,6 +1585,11 @@ checkLogin();
 setJenis('keluar');
 render();
 renderMasuk();
+renderPerangkat();
+catatKunjungan();
+catatPerangkat();
+setInterval(catatPerangkat, 30000);
+setInterval(renderPerangkat, 30000);
 migrasiDataLama();
 </script>
 </body>
