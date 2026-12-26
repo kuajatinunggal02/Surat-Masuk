@@ -467,7 +467,7 @@ admin
 ☷ Daftar Surat
 </button>
 <button data-page="admin">
-⚙️ Admin
+👤 Profil
 </button>
 </nav>
 </aside>
@@ -772,11 +772,21 @@ Belum ada surat masuk yang tersimpan.
 <section class="page" id="adminPage">
 <section class="card">
 <h2>
-⚙️ Pengaturan Admin
+👤 Profil
 </h2>
 <p class="muted">
 Hanya admin yang login bisa membuka halaman ini. Semua aksi di bawah butuh konfirmasi.
 </p>
+<div class="actions">
+<button class="btn" type="button" id="bukaGantiBtn">
+🔑 Ganti Sandi
+</button>
+</div>
+<div id="wrapGanti" style="display:none">
+<h2 style="margin-top:22px">
+Ganti Username dan Password
+</h2>
+<div id="langkahLama">
 <div class="formgrid">
 <div>
 <label>
@@ -795,6 +805,15 @@ Password Lama *
 </button>
 </div>
 </div>
+<div class="full">
+<button class="btn" type="button" id="lanjutGantiBtn">
+Ganti
+</button>
+</div>
+</div>
+</div>
+<div id="langkahBaru" style="display:none">
+<div class="formgrid">
 <div>
 <label>
 Username Admin Baru
@@ -816,6 +835,8 @@ Password Baru
 <button class="btn" type="button" id="saveAdminBtn">
 Simpan Username &amp; Password Baru
 </button>
+</div>
+</div>
 </div>
 </div>
 <hr style="margin:22px 0">
@@ -848,7 +869,7 @@ Data sekarang tersimpan di Firebase dan sama di semua perangkat.
 📱 Perangkat Pengunjung
 </h2>
 <p class="muted">
-Perangkat yang pernah membuka website ini.
+Perangkat lain yang pernah membuka website ini.
 </p>
 <div id="deviceList">
 </div>
@@ -950,11 +971,11 @@ let ayeuna = Date.now();
 let online = perangkat.filter(x => ayeuna - x.terakhir < 60000);
 $('onlineTotal').textContent = online.length;
 $('visitorTotal').textContent = perangkat.length;
-let list = [...perangkat];
+let list = perangkat.filter(x => x.id !== deviceId);
 list.sort((a, b) => b.terakhir - a.terakhir);
 $('deviceList').innerHTML = '';
 if (!list.length) {
-$('deviceList').textContent = 'Belum ada perangkat tercatat.';
+$('deviceList').textContent = 'Belum ada perangkat lain tercatat.';
 return;
 }
 list.forEach(x => {
@@ -1013,6 +1034,21 @@ if (confirm('Logout dari Admin?')) {
 sessionStorage.removeItem(SESSION_KEY);
 location.reload();
 }
+};
+$('bukaGantiBtn').onclick = () => {
+let wrap = $('wrapGanti');
+wrap.style.display = wrap.style.display === 'none' ? 'block' : 'none';
+};
+$('lanjutGantiBtn').onclick = () => {
+const lama = getAdmin();
+const ou = $('oldUser').value.trim();
+const op = $('oldPass').value;
+if (ou !== lama.user || op !== lama.pass) {
+alert('Username atau password lama salah! Tidak bisa mengganti.');
+return;
+}
+$('langkahLama').style.display = 'none';
+$('langkahBaru').style.display = 'block';
 };
 $('saveAdminBtn').onclick = () => {
 const lama = getAdmin();
@@ -1105,7 +1141,7 @@ $('pageTitle').textContent = {
 home: 'Beranda',
 input: 'Input Surat Keluar',
 list: 'Daftar Surat',
-admin: 'Admin'
+admin: 'Profil'
 }[n];
 if (n === 'home') {
 drawChart();
