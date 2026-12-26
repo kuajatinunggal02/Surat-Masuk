@@ -1340,7 +1340,24 @@ $('total').textContent = semua.length;
 $('monthTotal').textContent = semua.filter(x => String(x.date).startsWith(ym)).length;
 $('yearTotal').textContent = semua.filter(x => String(x.date).startsWith(yr)).length;
 $('adminTotal').textContent = semua.length;
-let recent = [...letters].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 4);
+let recentKeluar = letters.map(x => {
+return {
+...x,
+jenisSurat: 'Keluar'
+};
+});
+let recentMasuk = masuk.map(x => {
+return {
+...x,
+jenisSurat: 'Masuk'
+};
+});
+let recent = [
+...recentKeluar,
+...recentMasuk
+];
+recent.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+recent = recent.slice(0, 4);
 $('recent').innerHTML = '';
 if (!recent.length) {
 $('recent').textContent = 'Belum ada surat.';
@@ -1349,7 +1366,7 @@ recent.forEach(x => {
 let d = document.createElement('div');
 d.className = 'recent';
 let b = document.createElement('b');
-b.textContent = x.number;
+b.textContent = x.number + ' · ' + x.jenisSurat;
 let p = document.createElement('div');
 p.className = 'muted';
 p.textContent = x.subject + ' · ' + x.date;
