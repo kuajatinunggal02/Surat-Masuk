@@ -84,6 +84,12 @@ grid-template-columns: repeat(3, 1fr);
 gap: 14px;
 margin-bottom: 18px;
 }
+.stats2 {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 14px;
+margin-bottom: 18px;
+}
 .card {
 background: white;
 border: 1px solid #e2e8f0;
@@ -356,6 +362,9 @@ grid-template-columns: 1fr;
 .stats {
 grid-template-columns: 1fr 1fr;
 }
+.stats2 {
+grid-template-columns: 1fr 1fr;
+}
 .formgrid {
 grid-template-columns: 1fr;
 }
@@ -485,6 +494,34 @@ Ringkasan administrasi surat keluar
 </span>
 </div>
 <section class="page active" id="homePage">
+<div class="stats2">
+<div class="card stat">
+<div class="ico">
+🟢
+</div>
+<div>
+<strong id="onlineTotal">
+0
+</strong>
+<span>
+Online sekarang
+</span>
+</div>
+</div>
+<div class="card stat">
+<div class="ico">
+👥
+</div>
+<div>
+<strong id="visitorTotal">
+0
+</strong>
+<span>
+Total pengunjung
+</span>
+</div>
+</div>
+</div>
 <div class="stats">
 <div class="card stat">
 <div class="ico">
@@ -522,32 +559,6 @@ Surat bulan ini
 </strong>
 <span>
 Surat tahun ini
-</span>
-</div>
-</div>
-<div class="card stat">
-<div class="ico">
-🟢
-</div>
-<div>
-<strong id="onlineTotal">
-0
-</strong>
-<span>
-Online sekarang
-</span>
-</div>
-</div>
-<div class="card stat">
-<div class="ico">
-👥
-</div>
-<div>
-<strong id="visitorTotal">
-0
-</strong>
-<span>
-Total pengunjung
 </span>
 </div>
 </div>
@@ -777,12 +788,7 @@ Belum ada surat masuk yang tersimpan.
 <p class="muted">
 Hanya admin yang login bisa membuka halaman ini. Semua aksi di bawah butuh konfirmasi.
 </p>
-<div class="actions">
-<button class="btn" type="button" id="bukaGantiBtn">
-🔑 Ganti Sandi
-</button>
-</div>
-<div id="wrapGanti" style="display:none">
+<div id="wrapGanti">
 <h2 style="margin-top:22px">
 Ganti Username dan Password
 </h2>
@@ -843,12 +849,6 @@ Simpan Username &amp; Password Baru
 </div>
 <hr style="margin:22px 0">
 <div class="actions">
-<button class="btn alt" onclick="exportData()">
-⬇️ Export Backup (JSON)
-</button>
-<button class="btn red" onclick="deleteAllData()">
-🗑️ Hapus Semua Data
-</button>
 <button class="btn red" id="logoutBtn">
 🚪 Logout
 </button>
@@ -1028,10 +1028,6 @@ sessionStorage.removeItem(SESSION_KEY);
 location.reload();
 }
 };
-$('bukaGantiBtn').onclick = () => {
-let wrap = $('wrapGanti');
-wrap.style.display = wrap.style.display === 'none' ? 'block' : 'none';
-};
 $('lanjutGantiBtn').onclick = () => {
 const lama = getAdmin();
 const ou = $('oldUser').value.trim();
@@ -1069,27 +1065,6 @@ sessionStorage.removeItem(SESSION_KEY);
 alert('Berhasil! Silakan login dengan akun baru.');
 location.reload();
 };
-function exportData() {
-const blob = new Blob([JSON.stringify(letters, null, 2)], {
-type: 'application/json'
-});
-const a = document.createElement('a');
-a.href = URL.createObjectURL(blob);
-a.download = 'backup-arsip-surat.json';
-a.click();
-}
-async function deleteAllData() {
-if (!confirm('HAPUS SEMUA ' + letters.length + ' surat keluar di Firebase? Tidak bisa dibatalkan!')) {
-return;
-}
-if (prompt('Ketik HAPUS untuk konfirmasi:') !== 'HAPUS') {
-return;
-}
-for (const x of letters) {
-await db.collection('suratKeluar').doc(String(x.id)).delete();
-}
-alert('Semua data surat keluar dihapus.');
-}
 function localDate(d) {
 return [
 d.getFullYear(),
