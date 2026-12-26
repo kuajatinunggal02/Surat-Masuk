@@ -806,8 +806,10 @@ Password Lama *
 </div>
 </div>
 <div class="full">
+<div class="login-error" id="gantiError">
+</div>
 <button class="btn" type="button" id="lanjutGantiBtn">
-Ganti
+Lanjut
 </button>
 </div>
 </div>
@@ -840,16 +842,6 @@ Simpan Username &amp; Password Baru
 </div>
 </div>
 <hr style="margin:22px 0">
-<h2>
-Data Arsip
-</h2>
-<p class="muted">
-Total data tersimpan:
-<b id="adminTotal">
-0
-</b>
-surat
-</p>
 <div class="actions">
 <button class="btn alt" onclick="exportData()">
 ⬇️ Export Backup (JSON)
@@ -864,7 +856,8 @@ surat
 <div class="note">
 Data sekarang tersimpan di Firebase dan sama di semua perangkat.
 </div>
-<hr style="margin:22px 0">
+</section>
+<section class="card" style="margin-top:16px">
 <h2>
 📱 Perangkat Pengunjung
 </h2>
@@ -1044,9 +1037,10 @@ const lama = getAdmin();
 const ou = $('oldUser').value.trim();
 const op = $('oldPass').value;
 if (ou !== lama.user || op !== lama.pass) {
-alert('Username atau password lama salah! Tidak bisa mengganti.');
+$('gantiError').textContent = 'Username atau password lama salah!';
 return;
 }
+$('gantiError').textContent = '';
 $('langkahLama').style.display = 'none';
 $('langkahBaru').style.display = 'block';
 };
@@ -1150,7 +1144,6 @@ if (n === 'list') {
 setDaftar(daftarJenis);
 }
 if (n === 'admin') {
-$('adminTotal').textContent = letters.length + masuk.length;
 renderPerangkat();
 }
 scrollTo(0, 0);
@@ -1526,7 +1519,6 @@ let semua = [
 $('total').textContent = semua.length;
 $('monthTotal').textContent = semua.filter(x => String(x.date).startsWith(ym)).length;
 $('yearTotal').textContent = semua.filter(x => String(x.date).startsWith(yr)).length;
-$('adminTotal').textContent = semua.length;
 let recentKeluar = letters.map(x => {
 return {
 ...x,
