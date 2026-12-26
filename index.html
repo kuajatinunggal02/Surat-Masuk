@@ -1165,12 +1165,7 @@ if (confirm('Hapus surat ' + x.number + '?')) {
 await db.collection('suratKeluar').doc(String(x.id)).delete();
 }
 };
-let pr = document.createElement('button');
-pr.className = 'btn';
-pr.textContent = 'Cetak';
-pr.style.marginLeft = '5px';
-pr.onclick = () => printLetter(x.id);
-td.append(ed, del, pr);
+td.append(ed, del);
 tr.append(td);
 $('tableBody').append(tr);
 });
@@ -1215,12 +1210,7 @@ if (confirm('Hapus surat masuk ' + x.number + '?')) {
 await db.collection('suratMasuk').doc(String(x.id)).delete();
 }
 };
-let pr = document.createElement('button');
-pr.className = 'btn';
-pr.textContent = 'Cetak';
-pr.style.marginLeft = '5px';
-pr.onclick = () => printMasuk(x.id);
-td.append(ed, del, pr);
+td.append(ed, del);
 tr.append(td);
 $('mTableBody').append(tr);
 });
@@ -1233,121 +1223,6 @@ return String(v ?? '').replace(/[&<>"']/g, c => ({
 '"': '&quot;',
 "'": '&#39;'
 }[c]));
-}
-function kopStyle() {
-return '*{box-sizing:border-box}'
-+ 'body{margin:0;background:#e5e5e5;font-family:"Times New Roman",Times,serif;display:flex;justify-content:center;padding:20px 10px}'
-+ '.kertas-a4{width:210mm;min-height:297mm;height:297mm;background:#fff;padding:15mm 20mm;box-shadow:0 0 10px rgba(0,0,0,.25)}'
-+ '.pembungkus{width:100%}'
-+ '.kop-surat{display:flex;align-items:flex-star;gap:10px;padding:8px 0 4px;color:#000;width:100%}'
-+ '.kop-logo{width:72px;height:auto;flex-shrink:0;margin-top:2px}'
-+ '.kop-teks{flex:1;text-align:center;line-height:1.2}'
-+ '.kop-teks .baris1{font-size:22px;font-weight:bold;letter-spacing:.2px}'
-+ '.kop-teks .baris2{font-size:19px;font-weight:bold}'
-+ '.kop-teks .baris4{font-size:15px;margin-top:2px}'
-+ '.kop-garis{height:4px;background:#000;margin:4px 0 14px;width:100%}'
-+ '@media print{body{background:#fff;padding:0;display:block}.kertas-a4{width:210mm;height:297mm;box-shadow:none;margin:0}@page{size:A4;margin:0}}';
-}
-function kopHTML() {
-return '<div class="kop-surat">'
-+ '<img src="img.png.png" class="kop-logo">'
-+ '<div class="kop-teks">'
-+ '<div class="baris1">KEMENTERIAN AGAMA REPUBLIK INDONESIA</div>'
-+ '<div class="baris2">KANTOR KEMENTERIAN AGAMA KABUPATEN SUMEDANG</div>'
-+ '<div class="baris2">KANTOR URUSAN AGAMA KECAMATAN JATINUNGGAL</div>'
-+ '<div class="baris4">Jl. Raya Wado-Kirisik KM.05 Jatinunggal - Sumedang</div>'
-+ '</div>'
-+ '</div>'
-+ '<div class="kop-garis"></div>';
-}
-function printLetter(id) {
-const x = letters.find(y => y.id === id);
-if (!x) {
-return;
-}
-const w = window.open('', '_blank');
-if (!w) {
-alert('Izinkan pop-up browser untuk mencetak surat.');
-return;
-}
-let fotoHTML = '';
-if (x.photo) {
-fotoHTML = '<div style="margin-top:15px"><b>Lampiran Foto:</b><br><img src="' + x.photo + '" style="max-width:400px;max-height:300px;border:1px solid #ccc;margin-top:8px"></div>';
-} else if (x.photoName) {
-fotoHTML = '<p><b>Lampiran:</b> ' + escapeHTML(x.photoName) + '</p>';
-}
-w.document.write('<!doctype html>');
-w.document.write('<html lang="id">');
-w.document.write('<head>');
-w.document.write('<meta charset="utf-8">');
-w.document.write('<title>Cetak Surat ' + escapeHTML(x.number) + '</title>');
-w.document.write('<style>' + kopStyle() + '</style>');
-w.document.write('</head>');
-w.document.write('<body>');
-w.document.write('<div class="kertas-a4">');
-w.document.write('<div class="pembungkus">');
-w.document.write(kopHTML());
-w.document.write('<table>');
-w.document.write('<tr><td width="150">Nomor Surat</td><td>: ' + escapeHTML(x.number) + '</td></tr>');
-w.document.write('<tr><td>Tanggal</td><td>: ' + escapeHTML(x.date) + '</td></tr>');
-w.document.write('<tr><td>Tujuan</td><td>: ' + escapeHTML(x.recipient) + '</td></tr>');
-w.document.write('<tr><td>Perihal</td><td>: ' + escapeHTML(x.subject) + '</td></tr>');
-w.document.write('<tr><td>Keterangan</td><td>: ' + escapeHTML(x.summary || '-') + '</td></tr>');
-w.document.write('</table>');
-w.document.write(fotoHTML);
-w.document.write('<div>');
-w.document.write('<p>Penandatangan,</p>');
-w.document.write('<br>');
-w.document.write('<br>');
-w.document.write('<br>');
-w.document.write('<b>' + escapeHTML(x.signer || '') + '</b>');
-w.document.write('</div>');
-w.document.write('</div>');
-w.document.write('</div>');
-w.document.write('<script>window.onload=function(){window.print()};<\/script>');
-w.document.write('</body>');
-w.document.write('</html>');
-w.document.close();
-}
-function printMasuk(id) {
-const x = masuk.find(y => y.id === id);
-if (!x) {
-return;
-}
-const w = window.open('', '_blank');
-if (!w) {
-alert('Izinkan pop-up browser untuk mencetak surat.');
-return;
-}
-let fotoHTML = '';
-if (x.photo) {
-fotoHTML = '<div style="margin-top:15px"><b>Lampiran Foto:</b><br><img src="' + x.photo + '" style="max-width:400px;max-height:300px;border:1px solid #ccc;margin-top:8px"></div>';
-} else if (x.photoName) {
-fotoHTML = '<p><b>Lampiran:</b> ' + escapeHTML(x.photoName) + '</p>';
-}
-w.document.write('<!doctype html>');
-w.document.write('<html lang="id">');
-w.document.write('<head>');
-w.document.write('<meta charset="utf-8">');
-w.document.write('<title>Cetak Surat Masuk ' + escapeHTML(x.number) + '</title>');
-w.document.write('<style>' + kopStyle() + '</style>');
-w.document.write('</head>');
-w.document.write('<body>');
-w.document.write('<div class="kertas-a4">');
-w.document.write(kopHTML());
-w.document.write('<table>');
-w.document.write('<tr><td width="160">Nomor Surat</td><td>: ' + escapeHTML(x.number) + '</td></tr>');
-w.document.write('<tr><td>Tanggal diterima</td><td>: ' + escapeHTML(x.date) + '</td></tr>');
-w.document.write('<tr><td>Pengirim</td><td>: ' + escapeHTML(x.sender) + '</td></tr>');
-w.document.write('<tr><td>Perihal</td><td>: ' + escapeHTML(x.subject) + '</td></tr>');
-w.document.write('<tr><td>Keterangan</td><td>: ' + escapeHTML(x.summary || '-') + '</td></tr>');
-w.document.write('</table>');
-w.document.write(fotoHTML);
-w.document.write('</div>');
-w.document.write('<script>window.onload=function(){window.print()};<\/script>');
-w.document.write('</body>');
-w.document.write('</html>');
-w.document.close();
 }
 function printAllLetters() {
 if (!letters.length) {
