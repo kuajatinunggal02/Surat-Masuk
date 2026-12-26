@@ -498,7 +498,7 @@ Ringkasan administrasi surat keluar
 0
 </strong>
 <span>
-Total surat keluar
+Total surat
 </span>
 </div>
 </div>
@@ -968,7 +968,7 @@ if (n === 'list') {
 setDaftar(daftarJenis);
 }
 if (n === 'admin') {
-$('adminTotal').textContent = letters.length;
+$('adminTotal').textContent = letters.length + masuk.length;
 }
 scrollTo(0, 0);
 }
@@ -1332,10 +1332,14 @@ function render() {
 let now = new Date();
 let ym = localDate(now).slice(0, 7);
 let yr = String(now.getFullYear());
-$('total').textContent = letters.length;
-$('monthTotal').textContent = letters.filter(x => String(x.date).startsWith(ym)).length;
-$('yearTotal').textContent = letters.filter(x => String(x.date).startsWith(yr)).length;
-$('adminTotal').textContent = letters.length;
+let semua = [
+...letters,
+...masuk
+];
+$('total').textContent = semua.length;
+$('monthTotal').textContent = semua.filter(x => String(x.date).startsWith(ym)).length;
+$('yearTotal').textContent = semua.filter(x => String(x.date).startsWith(yr)).length;
+$('adminTotal').textContent = semua.length;
 let recent = [...letters].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 4);
 $('recent').innerHTML = '';
 if (!recent.length) {
@@ -1394,6 +1398,7 @@ alert('Gagal membaca Firebase: ' + err.message);
 db.collection('suratMasuk').onSnapshot(snapshot => {
 masuk = snapshot.docs.map(doc => doc.data());
 renderMasuk();
+render();
 }, err => {
 alert('Gagal membaca Firebase: ' + err.message);
 });
