@@ -21,19 +21,20 @@ width: 220px;
 background: #12385d;
 color: white;
 padding: 22px 14px;
+padding-top: 38px;
 }
 .brand {
 font-size: 20px;
 font-weight: bold;
 margin: 0 8px 25px;
-margin-top: 0px;
+margin-top: 12px;
 }
 .brand img {
 width: 20px;
 height: 20px;
 object-fit: contain;
 vertical-align: middle;
-margin-top: -5px;
+margin-top: 3px;
 }
 .nav button {
 display: block;
@@ -624,7 +625,7 @@ Upload Foto / Lampiran (JPG, PNG, WEBP, GIF, PDF)
 </label>
 <input id="photo" type="file" accept="image/*,.pdf">
 <div class="file-info" id="fileInfo">
-Maksimal 2MB. JPG / PNG / WEBP disarankan agar tidak berat.
+Maksimal 500KB disarankan agar bisa tersimpan di Firebase.
 </div>
 <div class="preview-box" id="previewBox">
 <img id="photoPreview" src="">
@@ -768,7 +769,7 @@ Password Baru
 <div class="pass-wrap">
 <input id="newPass" type="password" placeholder="Minimal 6 karakter">
 <button type="button" class="eye-btn" onclick="togglePass('newPass',this)">
-🙈
+👁️
 </button>
 </div>
 </div>
@@ -798,51 +799,36 @@ surat
 </button>
 </div>
 <div class="note">
-Backup: file JSON berisi semua surat (tanpa foto PDF, foto gambar ikut tersimpan). Simpan file ini di tempat aman.
+Data sekarang tersimpan di Firebase dan sama di semua perangkat.
 </div>
 </section>
 </section>
 </main>
-  <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyAlhOrk3uiLSHaFChQrjE-0ASpLBoJOXjQ",
-    authDomain: "arsip-surat-dd61c.firebaseapp.com",
-    projectId: "arsip-surat-dd61c",
-    storageBucket: "arsip-surat-dd61c.firebasestorage.app",
-    messagingSenderId: "136495298423",
-    appId: "1:136495298423:web:235a34deaeb8ac69b01372",
-    measurementId: "G-XBJBREZQKK"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-  </script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
+</script>
 <script>
+const firebaseConfig = {
+apiKey: "AIzaSyAlhOrk3uiLSHaFChQrjE-0ASpLBoJOXjQ",
+authDomain: "arsip-surat-dd61c.firebaseapp.com",
+projectId: "arsip-surat-dd61c",
+storageBucket: "arsip-surat-dd61c.firebasestorage.app",
+messagingSenderId: "136495298423",
+appId: "1:136495298423:web:235a34deaeb8ac69b01372",
+measurementId: "G-XBJBREZQKK"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
 const KEY = 'arsipSuratKeluar_v2';
 const MASUK_KEY = 'arsipSuratMasuk_v1';
 const ADMIN_KEY = 'arsipAdmin_v1';
 const SESSION_KEY = 'arsipAdminSession';
+const MIGRASI_KEY = 'arsipMigrasiFirebase_v1';
 let letters = [];
 let masuk = [];
 let jenis = 'keluar';
 let daftarJenis = 'keluar';
-try {
-letters = JSON.parse(localStorage.getItem(KEY) || '[]');
-} catch(e) {
-}
-try {
-masuk = JSON.parse(localStorage.getItem(MASUK_KEY) || '[]');
-} catch(e) {
-}
 let editingId = null;
 let tempPhoto = '';
 let tempPhotoName = '';
@@ -917,16 +903,17 @@ a.href = URL.createObjectURL(blob);
 a.download = 'backup-arsip-surat.json';
 a.click();
 }
-function deleteAllData() {
-if (!confirm('HAPUS SEMUA ' + letters.length + ' surat? Tidak bisa dibatalkan!')) {
+async function deleteAllData() {
+if (!confirm('HAPUS SEMUA ' + letters.length + ' surat keluar di Firebase? Tidak bisa dibatalkan!')) {
 return;
 }
 if (prompt('Ketik HAPUS untuk konfirmasi:') !== 'HAPUS') {
 return;
 }
-letters = [];
-persist();
-alert('Semua data dihapus.');
+for (const x of letters) {
+await db.collection('suratKeluar').doc(String(x.id)).delete();
+}
+alert('Semua data surat keluar dihapus.');
 }
 function localDate(d) {
 return [
@@ -991,14 +978,6 @@ if (b.dataset.page) {
 b.onclick = () => showPage(b.dataset.page);
 }
 });
-function persist() {
-localStorage.setItem(KEY, JSON.stringify(letters));
-render();
-}
-function persistMasuk() {
-localStorage.setItem(MASUK_KEY, JSON.stringify(masuk));
-renderMasuk();
-}
 function resetForm() {
 $('letterForm').reset();
 $('date').value = localDate(new Date());
@@ -1009,7 +988,7 @@ $('saveBtn').textContent = 'Simpan Surat';
 $('cancelBtn').hidden = true;
 $('previewBox').style.display = 'none';
 $('photoPreview').src = '';
-$('fileInfo').textContent = 'Maksimal 2MB. JPG / PNG / WEBP disarankan agar tidak berat.';
+$('fileInfo').textContent = 'Maksimal 500KB disarankan agar bisa tersimpan di Firebase.';
 setJenis(jenis);
 }
 function editLetter(id) {
@@ -1071,8 +1050,8 @@ let f = e.target.files[0];
 if (!f) {
 return;
 }
-if (f.size > 2 * 1024 * 1024) {
-alert('File terlalu besar! Maksimal 2MB. Kompres dulu fotonya.');
+if (f.size > 700 * 1024) {
+alert('Foto terlalu besar untuk Firebase! Maksimal 700KB, kompres dulu fotonya.');
 e.target.value = '';
 return;
 }
@@ -1100,8 +1079,11 @@ $('photo').value = '';
 $('previewBox').style.display = 'none';
 $('fileInfo').textContent = 'Foto dihapus.';
 };
-$('letterForm').onsubmit = e => {
+$('letterForm').onsubmit = async e => {
 e.preventDefault();
+$('saveBtn').disabled = true;
+$('saveBtn').textContent = 'Menyimpan...';
+try {
 if (jenis === 'masuk') {
 let x = {
 id: editingId || String(Date.now()),
@@ -1113,13 +1095,7 @@ summary: $('summary').value.trim(),
 photo: tempPhoto,
 photoName: tempPhotoName
 };
-masuk = editingId ? masuk.map(y => y.id === editingId ? x : y) : [...masuk, x];
-try {
-persistMasuk();
-} catch(err) {
-alert('Penyimpanan penuh! Pakai foto lebih kecil.');
-return;
-}
+await db.collection('suratMasuk').doc(String(x.id)).set(x);
 resetForm();
 showPage('list');
 setDaftar('masuk');
@@ -1136,16 +1112,16 @@ signer: $('signer').value.trim(),
 photo: tempPhoto,
 photoName: tempPhotoName
 };
-letters = editingId ? letters.map(y => y.id === editingId ? x : y) : [...letters, x];
-try {
-persist();
-} catch(err) {
-alert('Penyimpanan penuh! Hapus foto lama atau pakai foto lebih kecil (di bawah 500KB).');
-return;
-}
+await db.collection('suratKeluar').doc(String(x.id)).set(x);
 resetForm();
 showPage('list');
 setDaftar('keluar');
+} catch(err) {
+alert('Gagal menyimpan ke Firebase: ' + err.message);
+} finally {
+$('saveBtn').disabled = false;
+$('saveBtn').textContent = editingId ? 'Simpan Perubahan' : 'Simpan Surat';
+}
 };
 $('cancelBtn').onclick = resetForm;
 $('search').oninput = renderList;
@@ -1153,7 +1129,7 @@ $('mSearch').oninput = renderMasuk;
 function renderList() {
 let q = $('search').value.toLowerCase();
 let a = letters.filter(x => [x.number, x.recipient, x.subject].join(' ').toLowerCase().includes(q));
-a.sort((x, y) => y.date.localeCompare(x.date));
+a.sort((x, y) => String(y.date).localeCompare(String(x.date)));
 $('tableBody').innerHTML = '';
 $('empty').hidden = !!a.length;
 a.forEach((x, i) => {
@@ -1185,10 +1161,9 @@ let del = document.createElement('button');
 del.className = 'btn red';
 del.textContent = 'Hapus';
 del.style.marginLeft = '5px';
-del.onclick = () => {
+del.onclick = async () => {
 if (confirm('Hapus surat ' + x.number + '?')) {
-letters = letters.filter(y => y.id !== x.id);
-persist();
+await db.collection('suratKeluar').doc(String(x.id)).delete();
 }
 };
 let pr = document.createElement('button');
@@ -1204,7 +1179,7 @@ $('tableBody').append(tr);
 function renderMasuk() {
 let q = $('mSearch').value.toLowerCase();
 let a = masuk.filter(x => [x.number, x.sender, x.subject].join(' ').toLowerCase().includes(q));
-a.sort((x, y) => y.date.localeCompare(x.date));
+a.sort((x, y) => String(y.date).localeCompare(String(x.date)));
 $('mTableBody').innerHTML = '';
 $('mEmpty').hidden = !!a.length;
 a.forEach((x, i) => {
@@ -1236,10 +1211,9 @@ let del = document.createElement('button');
 del.className = 'btn red';
 del.textContent = 'Hapus';
 del.style.marginLeft = '5px';
-del.onclick = () => {
+del.onclick = async () => {
 if (confirm('Hapus surat masuk ' + x.number + '?')) {
-masuk = masuk.filter(y => y.id !== x.id);
-persistMasuk();
+await db.collection('suratMasuk').doc(String(x.id)).delete();
 }
 };
 let pr = document.createElement('button');
@@ -1273,7 +1247,6 @@ return '*{box-sizing:border-box}'
 + '.kop-teks .baris2{font-size:19px;font-weight:bold}'
 + '.kop-teks .baris4{font-size:15px;margin-top:2px}'
 + '.kop-garis{height:4px;background:#000;margin:4px 0 14px;width:100%}'
-+ '.isi-surat{width:100%;font-size:14px;line-height:1.6;text-align:justify}'
 + '@media print{body{background:#fff;padding:0;display:block}.kertas-a4{width:210mm;height:297mm;box-shadow:none;margin:0}@page{size:A4;margin:0}}';
 }
 function kopHTML() {
@@ -1286,7 +1259,7 @@ return '<div class="kop-surat">'
 + '<div class="baris4">Jl. Raya Wado-Kirisik KM.05 Jatinunggal - Sumedang</div>'
 + '</div>'
 + '</div>'
-+ '<div class="kop-garis"></div>'
++ '<div class="kop-garis"></div>';
 }
 function printLetter(id) {
 const x = letters.find(y => y.id === id);
@@ -1388,7 +1361,7 @@ alert('Izinkan pop-up browser untuk mencetak surat.');
 return;
 }
 const rows = [...letters]
-.sort((a, b) => a.date.localeCompare(b.date))
+.sort((a, b) => String(a.date).localeCompare(String(b.date)))
 .map((x, i) => '<tr><td>' + (i + 1) + '</td><td>' + escapeHTML(x.number) + '</td><td>' + escapeHTML(x.date) + '</td><td>' + escapeHTML(x.recipient) + '</td><td>' + escapeHTML(x.subject) + '</td><td>' + escapeHTML(x.summary || '-') + '</td></tr>')
 .join('');
 w.document.write('<!doctype html>');
@@ -1486,9 +1459,10 @@ let now = new Date();
 let ym = localDate(now).slice(0, 7);
 let yr = String(now.getFullYear());
 $('total').textContent = letters.length;
-$('monthTotal').textContent = letters.filter(x => x.date.startsWith(ym)).length;
-$('yearTotal').textContent = letters.filter(x => x.date.startsWith(yr)).length;
-let recent = [...letters].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+$('monthTotal').textContent = letters.filter(x => String(x.date).startsWith(ym)).length;
+$('yearTotal').textContent = letters.filter(x => String(x.date).startsWith(yr)).length;
+$('adminTotal').textContent = letters.length;
+let recent = [...letters].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 4);
 $('recent').innerHTML = '';
 if (!recent.length) {
 $('recent').textContent = 'Belum ada surat.';
@@ -1507,6 +1481,48 @@ $('recent').append(d);
 renderList();
 drawChart();
 }
+async function migrasiDataLama() {
+if (localStorage.getItem(MIGRASI_KEY) === '1') {
+return;
+}
+let lamaKeluar = [];
+let lamaMasuk = [];
+try {
+lamaKeluar = JSON.parse(localStorage.getItem(KEY) || '[]');
+} catch(e) {
+}
+try {
+lamaMasuk = JSON.parse(localStorage.getItem(MASUK_KEY) || '[]');
+} catch(e) {
+}
+for (const x of lamaKeluar) {
+if (x && x.id) {
+await db.collection('suratKeluar').doc(String(x.id)).set(x, {
+merge: true
+});
+}
+}
+for (const x of lamaMasuk) {
+if (x && x.id) {
+await db.collection('suratMasuk').doc(String(x.id)).set(x, {
+merge: true
+});
+}
+}
+localStorage.setItem(MIGRASI_KEY, '1');
+}
+db.collection('suratKeluar').onSnapshot(snapshot => {
+letters = snapshot.docs.map(doc => doc.data());
+render();
+}, err => {
+alert('Gagal membaca Firebase: ' + err.message);
+});
+db.collection('suratMasuk').onSnapshot(snapshot => {
+masuk = snapshot.docs.map(doc => doc.data());
+renderMasuk();
+}, err => {
+alert('Gagal membaca Firebase: ' + err.message);
+});
 addEventListener('resize', () => {
 if ($('homePage').classList.contains('active')) {
 drawChart();
@@ -1516,6 +1532,7 @@ checkLogin();
 setJenis('keluar');
 render();
 renderMasuk();
+migrasiDataLama();
 </script>
 </body>
 </html>
