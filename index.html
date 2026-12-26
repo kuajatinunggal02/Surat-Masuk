@@ -532,7 +532,7 @@ Surat tahun ini
 <div class="dash">
 <section class="card">
 <h2>
-Grafik surat keluar per bulan
+Grafik surat per bulan
 </h2>
 <div class="muted">
 Jumlah surat yang dicatat pada tahun berjalan
@@ -560,7 +560,7 @@ Surat terbaru
 </section>
 </div>
 <div class="note">
-Grafik dihitung otomatis dari data surat keluar yang Anda input.
+Grafik dihitung otomatis dari data surat keluar dan surat masuk yang Anda input.
 </div>
 </section>
 <section class="page" id="inputPage">
@@ -1274,7 +1274,11 @@ let w = r.width;
 let h = r.height;
 let counts = Array(12).fill(0);
 let yr = new Date().getFullYear();
-letters.forEach(x => {
+let semua = [
+...letters,
+...masuk
+];
+semua.forEach(x => {
 let dt = new Date(x.date + 'T12:00:00');
 if (dt.getFullYear() === yr) {
 counts[dt.getMonth()]++;
