@@ -5,349 +5,1518 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arsip Surat Keluar</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
-.side{position:fixed;inset:0 auto 0 0;width:220px;background:#12385d;color:white;padding:22px 14px}
-.brand{font-size:18px;font-weight:bold;margin:0 8px 25px;display:flex;align-items:center;gap:10px;line-height:1.25}
-.brand img{width:20px;height:20px;object-fit:contain;flex-shrink:0}
-.nav button{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border:0;border-radius:8px;background:transparent;color:#e4effa;cursor:pointer}
-.nav button.active,.nav button:hover{background:#28577e}
-.main{margin-left:220px;padding:28px;max-width:1450px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.top h1{margin:0;font-size:25px}
-.muted{font-size:13px;color:#64748b}
-.page{display:none}
-.page.active{display:block}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
-.card{background:white;border:1px solid #e2e8f0;border-radius:13px;padding:18px;box-shadow:0 3px 12px #00000008}
-.stat{display:flex;align-items:center;gap:12px}
-.ico{font-size:25px;background:#eaf3fb;padding:12px;border-radius:10px}
-.stat strong{display:block;font-size:25px}
-.stat span{font-size:12px;color:#64748b}
-.dash{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
-.card h2{font-size:17px;margin:0 0 15px}
-.chart{height:250px;width:100%}
-.btn{border:0;border-radius:8px;padding:10px 14px;background:#1764a5;color:white;font-weight:bold;cursor:pointer}
-.btn.alt{background:#e8eef5;color:#20334b}
-.btn.red{background:#b42318}
-.quick button{display:block;width:100%;text-align:left;margin:8px 0}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
-.full{grid-column:1/-1}
-label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
-input,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
-textarea{min-height:80px}
-.actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
-.search{margin-bottom:12px}
-.tablewrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:700px}
-th,td{text-align:left;padding:10px;border-bottom:1px solid #e2e8f0;font-size:13px}
-th{background:#f7f9fc}
-.empty{padding:25px;text-align:center;color:#64748b}
-.recent{padding:9px 0;border-bottom:1px solid #eee}
-.note{font-size:12px;color:#64748b;margin-top:15px}
-.thumb{width:60px;height:60px;object-fit:cover;border-radius:6px;border:1px solid #ddd;cursor:pointer}
-.preview-box{margin-top:8px;display:none}
-.preview-box img{max-width:200px;max-height:150px;border-radius:8px;border:1px solid #ddd;object-fit:cover}
-.file-info{font-size:12px;color:#64748b;margin-top:4px}
-.admin-badge{background:#22c55e;color:#fff;font-size:11px;padding:4px 8px;border-radius:20px;font-weight:bold}
-.login-overlay{position:fixed;inset:0;background:#12385d;display:flex;align-items:center;justify-content:center;z-index:999;padding:16px}
-.login-box{background:#fff;width:100%;max-width:380px;border-radius:16px;padding:28px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
-.login-box h2{margin:8px 0 4px}
-.login-box p{color:#64748b;font-size:13px;margin:0 0 18px}
-.login-box input{text-align:center}
-.login-error{color:#b42318;font-size:13px;min-height:18px;margin-top:8px}
-.login-hint{font-size:12px;color:#64748b;margin-top:14px;background:#f1f5f9;padding:10px;border-radius:8px}
-.pass-wrap{position:relative;display:flex;align-items:center}
-.pass-wrap input{padding-right:44px}
-.eye-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#fff;font-size:18px;cursor:pointer;padding:6px 8px;border-radius:6px;z-index:2}
-@media(max-width:760px){
-.side{position:static;width:auto;padding:12px}
-.brand{margin:0 0 8px}
-.nav{display:flex;gap:5px;overflow:auto}
-.nav button{width:auto;white-space:nowrap;margin:0;padding:9px}
-.main{margin:0;padding:14px}
-.dash{grid-template-columns:1fr}
-.stats{grid-template-columns:1fr 1fr}
-.formgrid{grid-template-columns:1fr}
-.full{grid-column:auto}
+* {
+box-sizing: border-box;
 }
-@media print{
-body{background:white;color:black}
-.side,.top,.actions,.search,.note{display:none!important}
-.main{margin:0;padding:0;max-width:none}
-#homePage,#inputPage,#adminPage{display:none!important}
-#listPage{display:block!important}
-.card{box-shadow:none;border:0}
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #f3f6fb;
+color: #172033;
+}
+.side {
+position: fixed;
+inset: 0 auto 0 0;
+width: 220px;
+background: #12385d;
+color: white;
+padding: 22px 14px;
+}
+.brand {
+font-size: 20px;
+font-weight: bold;
+margin: 0 8px 25px;
+margin-top: 0px;
+}
+.brand img {
+width: 20px;
+height: 20px;
+object-fit: contain;
+vertical-align: middle;
+margin-top: -5px;
+}
+.nav button {
+display: block;
+width: 100%;
+text-align: left;
+margin: 6px 0;
+padding: 12px;
+border: 0;
+border-radius: 8px;
+background: transparent;
+color: #e4effa;
+cursor: pointer;
+}
+.nav button.active {
+background: #28577e;
+}
+.nav button:hover {
+background: #28577e;
+}
+.main {
+margin-left: 220px;
+padding: 28px;
+max-width: 1450px;
+}
+.top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+}
+.top h1 {
+margin: 0;
+font-size: 25px;
+}
+.muted {
+font-size: 13px;
+color: #64748b;
+}
+.page {
+display: none;
+}
+.page.active {
+display: block;
+}
+.stats {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 14px;
+margin-bottom: 18px;
+}
+.card {
+background: white;
+border: 1px solid #e2e8f0;
+border-radius: 13px;
+padding: 18px;
+box-shadow: 0 3px 12px #00000008;
+}
+.stat {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.ico {
+font-size: 25px;
+background: #eaf3fb;
+padding: 12px;
+border-radius: 10px;
+}
+.stat strong {
+display: block;
+font-size: 25px;
+}
+.stat span {
+font-size: 12px;
+color: #64748b;
+}
+.dash {
+display: grid;
+grid-template-columns: 1.5fr 1fr;
+gap: 16px;
+}
+.card h2 {
+font-size: 17px;
+margin: 0 0 15px;
+}
+.chart {
+height: 250px;
+width: 100%;
+}
+.btn {
+border: 0;
+border-radius: 8px;
+padding: 10px 14px;
+background: #1764a5;
+color: white;
+font-weight: bold;
+cursor: pointer;
+}
+.btn.alt {
+background: #e8eef5;
+color: #20334b;
+}
+.btn.red {
+background: #b42318;
+}
+.quick button {
+display: block;
+width: 100%;
+text-align: left;
+margin: 8px 0;
+}
+.formgrid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 0 15px;
+}
+.full {
+grid-column: 1 / -1;
+}
+label {
+display: block;
+font-size: 13px;
+font-weight: bold;
+margin: 12px 0 6px;
+}
+input {
+width: 100%;
+padding: 11px;
+border: 1px solid #cbd5e1;
+border-radius: 8px;
+font: inherit;
+}
+textarea {
+width: 100%;
+padding: 11px;
+border: 1px solid #cbd5e1;
+border-radius: 8px;
+font: inherit;
+min-height: 80px;
+}
+.actions {
+display: flex;
+gap: 8px;
+margin-top: 15px;
+flex-wrap: wrap;
+}
+.search {
+margin-bottom: 12px;
+}
+.tablewrap {
+overflow: auto;
+}
+table {
+width: 100%;
+border-collapse: collapse;
+min-width: 700px;
+}
+th {
+text-align: left;
+padding: 10px;
+border-bottom: 1px solid #e2e8f0;
+font-size: 13px;
+background: #f7f9fc;
+}
+td {
+text-align: left;
+padding: 10px;
+border-bottom: 1px solid #e2e8f0;
+font-size: 13px;
+}
+.empty {
+padding: 25px;
+text-align: center;
+color: #64748b;
+}
+.recent {
+padding: 9px 0;
+border-bottom: 1px solid #eee;
+}
+.note {
+font-size: 12px;
+color: #64748b;
+margin-top: 15px;
+}
+.thumb {
+width: 60px;
+height: 60px;
+object-fit: cover;
+border-radius: 6px;
+border: 1px solid #ddd;
+cursor: pointer;
+}
+.preview-box {
+margin-top: 8px;
+display: none;
+}
+.preview-box img {
+max-width: 200px;
+max-height: 150px;
+border-radius: 8px;
+border: 1px solid #ddd;
+object-fit: cover;
+}
+.file-info {
+font-size: 12px;
+color: #64748b;
+margin-top: 4px;
+}
+.admin-badge {
+background: #22c55e;
+color: #fff;
+font-size: 11px;
+padding: 4px 8px;
+border-radius: 20px;
+font-weight: bold;
+}
+.login-overlay {
+position: fixed;
+inset: 0;
+background: #12385d;
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 999;
+padding: 16px;
+}
+.login-box {
+background: #fff;
+width: 100%;
+max-width: 380px;
+border-radius: 16px;
+padding: 28px;
+text-align: center;
+box-shadow: 0 10px 40px rgba(0,0,0,.3);
+}
+.login-box h2 {
+margin: 8px 0 4px;
+}
+.login-box p {
+color: #64748b;
+font-size: 13px;
+margin: 0 0 18px;
+}
+.login-box input {
+text-align: center;
+}
+.login-error {
+color: #b42318;
+font-size: 13px;
+min-height: 18px;
+margin-top: 8px;
+}
+.pass-wrap {
+position: relative;
+display: flex;
+align-items: center;
+}
+.pass-wrap input {
+padding-right: 44px;
+}
+.eye-btn {
+position: absolute;
+right: 6px;
+top: 50%;
+transform: translateY(-50%);
+border: 0;
+background: #fff;
+font-size: 18px;
+cursor: pointer;
+padding: 6px 8px;
+border-radius: 6px;
+z-index: 2;
+}
+.pilihan {
+display: flex;
+gap: 8px;
+margin-bottom: 6px;
+}
+.pilihan button {
+flex: 1;
+padding: 12px;
+border-radius: 8px;
+border: 2px solid #cbd5e1;
+background: #fff;
+font-weight: bold;
+cursor: pointer;
+}
+.pilihan button.aktif {
+background: #1764a5;
+color: #fff;
+border-color: #1764a5;
+}
+@media (max-width: 760px) {
+.side {
+position: static;
+width: auto;
+padding: 12px;
+}
+.brand {
+margin: 0 0 8px;
+}
+.nav {
+display: flex;
+gap: 5px;
+overflow: auto;
+}
+.nav button {
+width: auto;
+white-space: nowrap;
+margin: 0;
+padding: 9px;
+}
+.main {
+margin: 0;
+padding: 14px;
+}
+.dash {
+grid-template-columns: 1fr;
+}
+.stats {
+grid-template-columns: 1fr 1fr;
+}
+.formgrid {
+grid-template-columns: 1fr;
+}
+.full {
+grid-column: auto;
+}
+}
+@media print {
+body {
+background: white;
+color: black;
+}
+.side {
+display: none !important;
+}
+.top {
+display: none !important;
+}
+.actions {
+display: none !important;
+}
+.search {
+display: none !important;
+}
+.note {
+display: none !important;
+}
+.main {
+margin: 0;
+padding: 0;
+max-width: none;
+}
+#homePage {
+display: none !important;
+}
+#inputPage {
+display: none !important;
+}
+#adminPage {
+display: none !important;
+}
+#listPage {
+display: block !important;
+}
+.card {
+box-shadow: none;
+border: 0;
+}
 }
 </style>
 </head>
 <body>
-
 <div class="login-overlay" id="loginOverlay">
-  <div class="login-box">
-    <div style="font-size:42px">🔒</div>
-    <h2>Login Admin</h2>
-    <p>Arsip Surat Keluar<br>KUA Jatinunggal</p>
-    <form id="loginForm">
-      <label style="text-align:left">Username</label>
-      <input id="loginUser" placeholder="admin" autocomplete="username">
-      <label style="text-align:left">Password</label>
-      <div class="pass-wrap"><input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password"><button type="button" class="eye-btn" onclick="togglePass('loginPass',this)">🙈</button></div>
-      <div class="login-error" id="loginError"></div>
-      <button class="btn" type="submit" style="width:100%;margin-top:8px">Masuk Sebagai Admin</button>
-    </form>
-  </div>
+<div class="login-box">
+<div style="font-size:42px">
+🔒
 </div>
-
+<h2>
+Login Admin
+</h2>
+<p>
+Arsip Surat Keluar
+<br>
+KUA Jatinunggal
+</p>
+<form id="loginForm">
+<label style="text-align:left">
+Username
+</label>
+<input id="loginUser" placeholder="admin" autocomplete="username">
+<label style="text-align:left">
+Password
+</label>
+<div class="pass-wrap">
+<input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password">
+<button type="button" class="eye-btn" onclick="togglePass('loginPass',this)">
+🙈
+</button>
+</div>
+<div class="login-error" id="loginError">
+</div>
+<button class="btn" type="submit" style="width:100%;margin-top:8px">
+Masuk Sebagai Admin
+</button>
+</form>
+</div>
+</div>
 <aside class="side">
-<div class="brand"><img src="img.png.png"> Surat Keluar KUA Jatinunggal</div>
-<div style="margin:0 8px 12px"><span class="admin-badge">● ADMIN: <span id="adminName">admin</span></span></div>
+<div class="brand">
+<img src="img.png.png">
+Surat Keluar KUA Jatinunggal
+</div>
+<div style="margin:0 8px 12px">
+<span class="admin-badge">
+● ADMIN:
+<span id="adminName">
+admin
+</span>
+</span>
+</div>
 <nav class="nav">
-<button class="active" data-page="home">🏠 Beranda</button>
-<button data-page="input">＋ Input Surat</button>
-<button data-page="list">☷ Daftar Surat</button>
-<button data-page="admin">⚙️ Admin</button>
-<button id="logoutBtn" style="background:#b42318;color:#fff">🚪 Logout</button>
+<button class="active" data-page="home">
+🏠 Beranda
+</button>
+<button data-page="input">
+＋ Input Surat
+</button>
+<button data-page="list">
+☷ Daftar Surat
+</button>
+<button data-page="admin">
+⚙️ Admin
+</button>
+<button id="logoutBtn" style="background:#b42318;color:#fff">
+🚪 Logout
+</button>
 </nav>
 </aside>
-
 <main class="main">
-<div class="top"><div><h1 id="pageTitle">Beranda</h1><div class="muted">Ringkasan administrasi surat keluar</div></div><span class="muted" id="todayLabel"></span></div>
-
+<div class="top">
+<div>
+<h1 id="pageTitle">
+Beranda
+</h1>
+<div class="muted">
+Ringkasan administrasi surat keluar
+</div>
+</div>
+<span class="muted" id="todayLabel">
+</span>
+</div>
 <section class="page active" id="homePage">
 <div class="stats">
-<div class="card stat"><div class="ico">📨</div><div><strong id="total">0</strong><span>Total surat keluar</span></div></div>
-<div class="card stat"><div class="ico">📅</div><div><strong id="monthTotal">0</strong><span>Surat bulan ini</span></div></div>
-<div class="card stat"><div class="ico">🗂️</div><div><strong id="yearTotal">0</strong><span>Surat tahun ini</span></div></div>
+<div class="card stat">
+<div class="ico">
+📨
+</div>
+<div>
+<strong id="total">
+0
+</strong>
+<span>
+Total surat keluar
+</span>
+</div>
+</div>
+<div class="card stat">
+<div class="ico">
+📅
+</div>
+<div>
+<strong id="monthTotal">
+0
+</strong>
+<span>
+Surat bulan ini
+</span>
+</div>
+</div>
+<div class="card stat">
+<div class="ico">
+🗂️
+</div>
+<div>
+<strong id="yearTotal">
+0
+</strong>
+<span>
+Surat tahun ini
+</span>
+</div>
+</div>
 </div>
 <div class="dash">
-<section class="card"><h2>Grafik surat keluar per bulan</h2><div class="muted">Jumlah surat yang dicatat pada tahun berjalan</div><canvas id="chart" class="chart"></canvas></section>
-<section class="card"><h2>Akses cepat</h2><div class="quick"><button class="btn" onclick="showPage('input')">＋ Tambahkan surat keluar</button><button class="btn alt" onclick="showPage('list')">☷ Lihat daftar arsip</button></div><h2 style="margin-top:22px">Surat terbaru</h2><div id="recent"></div></section>
-</div><div class="note">Grafik dihitung otomatis dari data surat keluar yang Anda input.</div>
+<section class="card">
+<h2>
+Grafik surat keluar per bulan
+</h2>
+<div class="muted">
+Jumlah surat yang dicatat pada tahun berjalan
+</div>
+<canvas id="chart" class="chart">
+</canvas>
 </section>
-
+<section class="card">
+<h2>
+Akses cepat
+</h2>
+<div class="quick">
+<button class="btn" onclick="showPage('input')">
+＋ Tambahkan surat keluar
+</button>
+<button class="btn alt" onclick="showPage('list')">
+☷ Lihat daftar arsip
+</button>
+</div>
+<h2 style="margin-top:22px">
+Surat terbaru
+</h2>
+<div id="recent">
+</div>
+</section>
+</div>
+<div class="note">
+Grafik dihitung otomatis dari data surat keluar yang Anda input.
+</div>
+</section>
 <section class="page" id="inputPage">
 <section class="card formcard">
-<h2 id="formTitle">Form Input Surat Keluar</h2>
 <form id="letterForm">
+<label>
+Pilihan Surat *
+</label>
+<div class="pilihan">
+<button type="button" id="pilihKeluar" class="aktif" onclick="setJenis('keluar')">
+📨 Surat Keluar
+</button>
+<button type="button" id="pilihMasuk" onclick="setJenis('masuk')">
+📥 Surat Masuk
+</button>
+</div>
+<h2 id="formTitle" style="margin-top:15px">
+Form Input Surat Keluar
+</h2>
 <div class="formgrid">
-<div><label>Nomor surat *</label><input id="number" required placeholder="001/ADM/XII/2026"></div>
-<div><label>Tanggal surat *</label><input id="date" type="date" required></div>
-<div><label>Tujuan / penerima *</label><input id="recipient" required placeholder="Nama instansi atau penerima"></div>
-<div><label>Perihal surat *</label><input id="subject" required placeholder="Perihal surat"></div>
-<div class="full"><label>Isi ringkas / keterangan</label><textarea id="summary"></textarea></div>
-<div class="full"><label>Nama penandatangan</label><input id="signer" placeholder="Nama pejabat"></div>
+<div>
+<label>
+Nomor surat *
+</label>
+<input id="number" required placeholder="001/ADM/XII/2026">
+</div>
+<div>
+<label id="labelTanggal">
+Tanggal surat *
+</label>
+<input id="date" type="date" required>
+</div>
+<div>
+<label id="labelOrang">
+Tujuan / penerima *
+</label>
+<input id="recipient" required placeholder="Nama instansi atau penerima">
+</div>
+<div>
+<label>
+Perihal surat *
+</label>
+<input id="subject" required placeholder="Perihal surat">
+</div>
 <div class="full">
-<label>Upload Foto / Lampiran (JPG, PNG, WEBP, GIF, PDF)</label>
-<input id="photo" type="file" accept="image/jpeg,image/jpg,image/png,image/webp,image/gif,.pdf,.jpg,.jpeg,.png,.webp,.gif">
-<div class="file-info" id="fileInfo">Maksimal 2MB. JPG / PNG / WEBP disarankan agar tidak berat.</div>
-<div class="preview-box" id="previewBox"><img id="photoPreview" src=""><br><button type="button" class="btn red" id="removePhotoBtn" style="margin-top:6px;padding:6px 10px;font-size:12px">Hapus Foto</button></div>
+<label>
+Isi ringkas / keterangan
+</label>
+<textarea id="summary">
+</textarea>
+</div>
+<div class="full" id="wrapSigner">
+<label>
+Nama penandatangan
+</label>
+<input id="signer" placeholder="Nama pejabat">
+</div>
+<div class="full">
+<label>
+Upload Foto / Lampiran (JPG, PNG, WEBP, GIF, PDF)
+</label>
+<input id="photo" type="file" accept="image/*,.pdf">
+<div class="file-info" id="fileInfo">
+Maksimal 2MB. JPG / PNG / WEBP disarankan agar tidak berat.
+</div>
+<div class="preview-box" id="previewBox">
+<img id="photoPreview" src="">
+<br>
+<button type="button" class="btn red" id="removePhotoBtn" style="margin-top:6px;padding:6px 10px;font-size:12px">
+Hapus Foto
+</button>
 </div>
 </div>
-<div class="actions"><button class="btn" id="saveBtn">Simpan Surat</button><button class="btn alt" type="button" id="cancelBtn" hidden>Batal</button></div>
+</div>
+<div class="actions">
+<button class="btn" id="saveBtn">
+Simpan Surat
+</button>
+<button class="btn alt" type="button" id="cancelBtn" hidden>
+Batal
+</button>
+</div>
 </form>
 </section>
 </section>
-
 <section class="page" id="listPage">
-<section class="card"><h2>Daftar Arsip Surat Keluar</h2>
+<section class="card">
+<label>
+Pilihan Surat
+</label>
+<div class="pilihan">
+<button type="button" id="daftarKeluar" class="aktif" onclick="setDaftar('keluar')">
+📨 Surat Keluar
+</button>
+<button type="button" id="daftarMasuk" onclick="setDaftar('masuk')">
+📥 Surat Masuk
+</button>
+</div>
+<h2 id="judulDaftar" style="margin-top:15px">
+Daftar Arsip Surat Keluar
+</h2>
+<div id="wrapDaftarKeluar">
 <input class="search" id="search" placeholder="Cari nomor, penerima, atau perihal...">
-<div class="tablewrap"><table><thead><tr><th>No.</th><th>Nomor surat</th><th>Tanggal</th><th>Tujuan</th><th>Perihal</th><th>Foto</th><th>Aksi</th></tr></thead><tbody id="tableBody"></tbody></table></div>
-<div class="empty" id="empty" hidden>Belum ada surat yang tersimpan.</div>
-<div class="actions"><button class="btn" onclick="printAllLetters()">Cetak Semua Surat</button></div>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>
+No.
+</th>
+<th>
+Nomor surat
+</th>
+<th>
+Tanggal
+</th>
+<th>
+Tujuan
+</th>
+<th>
+Perihal
+</th>
+<th>
+Foto
+</th>
+<th>
+Aksi
+</th>
+</tr>
+</thead>
+<tbody id="tableBody">
+</tbody>
+</table>
+</div>
+<div class="empty" id="empty" hidden>
+Belum ada surat yang tersimpan.
+</div>
+<div class="actions">
+<button class="btn" onclick="printAllLetters()">
+Cetak Semua Surat
+</button>
+</div>
+</div>
+<div id="wrapDaftarMasuk" style="display:none">
+<input class="search" id="mSearch" placeholder="Cari nomor, pengirim, atau perihal...">
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>
+No.
+</th>
+<th>
+Nomor surat
+</th>
+<th>
+Tanggal diterima
+</th>
+<th>
+Pengirim
+</th>
+<th>
+Perihal
+</th>
+<th>
+Keterangan
+</th>
+<th>
+Foto
+</th>
+<th>
+Aksi
+</th>
+</tr>
+</thead>
+<tbody id="mTableBody">
+</tbody>
+</table>
+</div>
+<div class="empty" id="mEmpty" hidden>
+Belum ada surat masuk yang tersimpan.
+</div>
+</div>
 </section>
 </section>
-
 <section class="page" id="adminPage">
-<section class="card"><h2>⚙️ Pengaturan Admin</h2>
-<p class="muted">Hanya admin yang login bisa membuka halaman ini. Semua aksi di bawah butuh konfirmasi.</p>
+<section class="card">
+<h2>
+⚙️ Pengaturan Admin
+</h2>
+<p class="muted">
+Hanya admin yang login bisa membuka halaman ini. Semua aksi di bawah butuh konfirmasi.
+</p>
 <div class="formgrid">
-<div><label>Username Admin Baru</label><input id="newUser" placeholder="admin"></div>
-<div><label>Password Baru</label><div class="pass-wrap"><input id="newPass" type="password" placeholder="Minimal 6 karakter"><button type="button" class="eye-btn" onclick="togglePass('newPass',this)">🙈</button></div></div>
-<div class="full"><button class="btn" type="button" id="saveAdminBtn">Simpan Username & Password Baru</button></div>
+<div>
+<label>
+Username Admin Baru
+</label>
+<input id="newUser" placeholder="admin">
+</div>
+<div>
+<label>
+Password Baru
+</label>
+<div class="pass-wrap">
+<input id="newPass" type="password" placeholder="Minimal 6 karakter">
+<button type="button" class="eye-btn" onclick="togglePass('newPass',this)">
+👁️
+</button>
+</div>
+</div>
+<div class="full">
+<button class="btn" type="button" id="saveAdminBtn">
+Simpan Username &amp; Password Baru
+</button>
+</div>
 </div>
 <hr style="margin:22px 0">
-<h2>Data Arsip</h2>
-<p class="muted">Total data tersimpan: <b id="adminTotal">0</b> surat</p>
+<h2>
+Data Arsip
+</h2>
+<p class="muted">
+Total data tersimpan:
+<b id="adminTotal">
+0
+</b>
+surat
+</p>
 <div class="actions">
-<button class="btn alt" onclick="exportData()">⬇️ Export Backup (JSON)</button>
-<button class="btn red" onclick="deleteAllData()">🗑️ Hapus Semua Data</button>
+<button class="btn alt" onclick="exportData()">
+⬇️ Export Backup (JSON)
+</button>
+<button class="btn red" onclick="deleteAllData()">
+🗑️ Hapus Semua Data
+</button>
 </div>
-<div class="note">Backup: file JSON berisi semua surat (tanpa foto PDF, foto gambar ikut tersimpan). Simpan file ini di tempat aman.</div>
+<div class="note">
+Backup: file JSON berisi semua surat (tanpa foto PDF, foto gambar ikut tersimpan). Simpan file ini di tempat aman.
+</div>
 </section>
 </section>
 </main>
+  <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
 
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAlhOrk3uiLSHaFChQrjE-0ASpLBoJOXjQ",
+    authDomain: "arsip-surat-dd61c.firebaseapp.com",
+    projectId: "arsip-surat-dd61c",
+    storageBucket: "arsip-surat-dd61c.firebasestorage.app",
+    messagingSenderId: "136495298423",
+    appId: "1:136495298423:web:235a34deaeb8ac69b01372",
+    measurementId: "G-XBJBREZQKK"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  </script>
 <script>
-const KEY='arsipSuratKeluar_v2';
-const ADMIN_KEY='arsipAdmin_v1';
-const SESSION_KEY='arsipAdminSession';
-let letters=[];
-try{letters=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){}
-let editingId=null;
-let tempPhoto='';
-let tempPhotoName='';
-const $=id=>document.getElementById(id);
-function togglePass(id,btn){
-  const inp=$(id);
-  const show=inp.type==='password';
-  inp.type=show?'text':'password';
-  if(btn)btn.textContent=show?'👁️':'🙈';
+const KEY = 'arsipSuratKeluar_v2';
+const MASUK_KEY = 'arsipSuratMasuk_v1';
+const ADMIN_KEY = 'arsipAdmin_v1';
+const SESSION_KEY = 'arsipAdminSession';
+let letters = [];
+let masuk = [];
+let jenis = 'keluar';
+let daftarJenis = 'keluar';
+try {
+letters = JSON.parse(localStorage.getItem(KEY) || '[]');
+} catch(e) {
 }
-function getAdmin(){try{return JSON.parse(localStorage.getItem(ADMIN_KEY)||'{"user":"admin","pass":"admin123"}');}catch(e){return {user:'admin',pass:'admin123'};}}
-function checkLogin(){
-  if(sessionStorage.getItem(SESSION_KEY)==='1'){
-    $('loginOverlay').style.display='none';
-    $('adminName').textContent=getAdmin().user;
-  } else {
-    $('loginOverlay').style.display='flex';
-  }
+try {
+masuk = JSON.parse(localStorage.getItem(MASUK_KEY) || '[]');
+} catch(e) {
 }
-$('loginForm').onsubmit=e=>{
-  e.preventDefault();
-  const a=getAdmin();
-  if($('loginUser').value.trim()===a.user && $('loginPass').value===a.pass){
-    sessionStorage.setItem(SESSION_KEY,'1');
-    $('loginError').textContent='';
-    checkLogin();
-  } else {
-    $('loginError').textContent='Username atau password salah!';
-  }
+let editingId = null;
+let tempPhoto = '';
+let tempPhotoName = '';
+const $ = id => document.getElementById(id);
+function togglePass(id, btn) {
+const inp = $(id);
+const show = inp.type === 'password';
+inp.type = show ? 'text' : 'password';
+if (btn) {
+btn.textContent = show ? '👁️' : '🙈';
+}
+}
+function getAdmin() {
+try {
+return JSON.parse(localStorage.getItem(ADMIN_KEY) || '{"user":"admin","pass":"admin123"}');
+} catch(e) {
+return {
+user: 'admin',
+pass: 'admin123'
 };
-$('logoutBtn').onclick=()=>{if(confirm('Logout dari Admin?')){sessionStorage.removeItem(SESSION_KEY);location.reload();}};
-$('saveAdminBtn').onclick=()=>{
-  const u=$('newUser').value.trim(), p=$('newPass').value;
-  if(!u||p.length<6){alert('Username wajib diisi & password minimal 6 karakter.');return;}
-  if(!confirm('Ganti username & password admin? Anda harus login ulang.'))return;
-  localStorage.setItem(ADMIN_KEY,JSON.stringify({user:u,pass:p}));
-  sessionStorage.removeItem(SESSION_KEY);
-  alert('Berhasil! Silakan login dengan akun baru.');
-  location.reload();
+}
+}
+function checkLogin() {
+if (sessionStorage.getItem(SESSION_KEY) === '1') {
+$('loginOverlay').style.display = 'none';
+$('adminName').textContent = getAdmin().user;
+} else {
+$('loginOverlay').style.display = 'flex';
+}
+}
+$('loginForm').onsubmit = e => {
+e.preventDefault();
+const a = getAdmin();
+if ($('loginUser').value.trim() === a.user && $('loginPass').value === a.pass) {
+sessionStorage.setItem(SESSION_KEY, '1');
+$('loginError').textContent = '';
+checkLogin();
+} else {
+$('loginError').textContent = 'Username atau password salah!';
+}
 };
-function exportData(){
-  const blob=new Blob([JSON.stringify(letters,null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-arsip-surat.json';a.click();
+$('logoutBtn').onclick = () => {
+if (confirm('Logout dari Admin?')) {
+sessionStorage.removeItem(SESSION_KEY);
+location.reload();
 }
-function deleteAllData(){
-  if(!confirm('HAPUS SEMUA '+letters.length+' surat? Tidak bisa dibatalkan!'))return;
-  if(prompt('Ketik HAPUS untuk konfirmasi:')!=='HAPUS')return;
-  letters=[];persist();alert('Semua data dihapus.');
+};
+$('saveAdminBtn').onclick = () => {
+const u = $('newUser').value.trim();
+const p = $('newPass').value;
+if (!u || p.length < 6) {
+alert('Username wajib diisi & password minimal 6 karakter.');
+return;
 }
-function localDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
-$('date').value=localDate(new Date());
-$('todayLabel').textContent=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
-function showPage(n){
-document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
-$(n+'Page').classList.add('active');
-document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===n));
-$('pageTitle').textContent={home:'Beranda',input:'Input Surat Keluar',list:'Daftar Surat Keluar',admin:'Admin'}[n];
-if(n==='home')drawChart();
-if(n==='list')renderList();
-if(n==='admin')$('adminTotal').textContent=letters.length;
-scrollTo(0,0);
+if (!confirm('Ganti username & password admin? Anda harus login ulang.')) {
+return;
 }
-document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.page)b.onclick=()=>showPage(b.dataset.page);});
-function persist(){localStorage.setItem(KEY,JSON.stringify(letters));render();}
-function resetForm(){
-$('letterForm').reset();$('date').value=localDate(new Date());editingId=null;tempPhoto='';tempPhotoName='';
-$('formTitle').textContent='Form Input Surat Keluar';$('saveBtn').textContent='Simpan Surat';$('cancelBtn').hidden=true;
-$('previewBox').style.display='none';$('photoPreview').src='';$('fileInfo').textContent='Maksimal 2MB. JPG / PNG / WEBP disarankan agar tidak berat.';
+localStorage.setItem(ADMIN_KEY, JSON.stringify({
+user: u,
+pass: p
+}));
+sessionStorage.removeItem(SESSION_KEY);
+alert('Berhasil! Silakan login dengan akun baru.');
+location.reload();
+};
+function exportData() {
+const blob = new Blob([JSON.stringify(letters, null, 2)], {
+type: 'application/json'
+});
+const a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = 'backup-arsip-surat.json';
+a.click();
 }
-function editLetter(id){
-let x=letters.find(y=>y.id===id);if(!x)return;editingId=id;
-['number','date','recipient','subject','summary','signer'].forEach(k=>$(k).value=x[k]||'');
-tempPhoto=x.photo||'';tempPhotoName=x.photoName||'';
-if(x.photo && x.photo.startsWith('data:image')){$('photoPreview').src=x.photo;$('previewBox').style.display='block';$('fileInfo').textContent='Foto lama: '+(x.photoName||'foto');}else{$('previewBox').style.display='none';}
-$('formTitle').textContent='Edit Data Surat';$('saveBtn').textContent='Simpan Perubahan';$('cancelBtn').hidden=false;showPage('input');
+function deleteAllData() {
+if (!confirm('HAPUS SEMUA ' + letters.length + ' surat? Tidak bisa dibatalkan!')) {
+return;
 }
-$('photo').onchange=e=>{
-let f=e.target.files[0];if(!f)return;
-if(f.size>2*1024*1024){alert('File terlalu besar! Maksimal 2MB. Kompres dulu fotonya.');e.target.value='';return;}
-if(f.type==='application/pdf'){tempPhoto='';tempPhotoName=f.name;$('fileInfo').textContent='File PDF dipilih: '+f.name+' (PDF tidak disimpan gambarnya, hanya nama file)';$('previewBox').style.display='none';return;}
-let r=new FileReader();
-r.onload=ev=>{tempPhoto=ev.target.result;tempPhotoName=f.name;$('photoPreview').src=tempPhoto;$('previewBox').style.display='block';$('fileInfo').textContent='Dipilih: '+f.name+' ('+Math.round(f.size/1024)+' KB)';};
+if (prompt('Ketik HAPUS untuk konfirmasi:') !== 'HAPUS') {
+return;
+}
+letters = [];
+persist();
+alert('Semua data dihapus.');
+}
+function localDate(d) {
+return [
+d.getFullYear(),
+String(d.getMonth() + 1).padStart(2, '0'),
+String(d.getDate()).padStart(2, '0')
+].join('-');
+}
+$('date').value = localDate(new Date());
+$('todayLabel').textContent = new Date().toLocaleDateString('id-ID', {
+day: 'numeric',
+month: 'long',
+year: 'numeric'
+});
+function setJenis(j) {
+jenis = j;
+$('pilihKeluar').classList.toggle('aktif', j === 'keluar');
+$('pilihMasuk').classList.toggle('aktif', j === 'masuk');
+$('formTitle').textContent = editingId ? 'Edit Data Surat ' + (j === 'masuk' ? 'Masuk' : 'Keluar') : 'Form Input Surat ' + (j === 'masuk' ? 'Masuk' : 'Keluar');
+$('saveBtn').textContent = editingId ? 'Simpan Perubahan' : 'Simpan Surat';
+$('labelTanggal').textContent = j === 'masuk' ? 'Tanggal diterima *' : 'Tanggal surat *';
+$('labelOrang').textContent = j === 'masuk' ? 'Pengirim / asal surat *' : 'Tujuan / penerima *';
+$('recipient').placeholder = j === 'masuk' ? 'Nama instansi pengirim' : 'Nama instansi atau penerima';
+$('wrapSigner').style.display = j === 'masuk' ? 'none' : 'block';
+}
+function setDaftar(j) {
+daftarJenis = j;
+$('daftarKeluar').classList.toggle('aktif', j === 'keluar');
+$('daftarMasuk').classList.toggle('aktif', j === 'masuk');
+$('wrapDaftarKeluar').style.display = j === 'keluar' ? 'block' : 'none';
+$('wrapDaftarMasuk').style.display = j === 'masuk' ? 'block' : 'none';
+$('judulDaftar').textContent = j === 'masuk' ? 'Daftar Arsip Surat Masuk' : 'Daftar Arsip Surat Keluar';
+if (j === 'masuk') {
+renderMasuk();
+} else {
+renderList();
+}
+}
+function showPage(n) {
+document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+$(n + 'Page').classList.add('active');
+document.querySelectorAll('.nav button').forEach(x => x.classList.toggle('active', x.dataset.page === n));
+$('pageTitle').textContent = {
+home: 'Beranda',
+input: 'Input Surat Keluar',
+list: 'Daftar Surat',
+admin: 'Admin'
+}[n];
+if (n === 'home') {
+drawChart();
+}
+if (n === 'list') {
+setDaftar(daftarJenis);
+}
+if (n === 'admin') {
+$('adminTotal').textContent = letters.length;
+}
+scrollTo(0, 0);
+}
+document.querySelectorAll('.nav button').forEach(b => {
+if (b.dataset.page) {
+b.onclick = () => showPage(b.dataset.page);
+}
+});
+function persist() {
+localStorage.setItem(KEY, JSON.stringify(letters));
+render();
+}
+function persistMasuk() {
+localStorage.setItem(MASUK_KEY, JSON.stringify(masuk));
+renderMasuk();
+}
+function resetForm() {
+$('letterForm').reset();
+$('date').value = localDate(new Date());
+editingId = null;
+tempPhoto = '';
+tempPhotoName = '';
+$('saveBtn').textContent = 'Simpan Surat';
+$('cancelBtn').hidden = true;
+$('previewBox').style.display = 'none';
+$('photoPreview').src = '';
+$('fileInfo').textContent = 'Maksimal 2MB. JPG / PNG / WEBP disarankan agar tidak berat.';
+setJenis(jenis);
+}
+function editLetter(id) {
+let x = letters.find(y => y.id === id);
+if (!x) {
+return;
+}
+editingId = id;
+setJenis('keluar');
+$('number').value = x.number || '';
+$('date').value = x.date || '';
+$('recipient').value = x.recipient || '';
+$('subject').value = x.subject || '';
+$('summary').value = x.summary || '';
+$('signer').value = x.signer || '';
+tempPhoto = x.photo || '';
+tempPhotoName = x.photoName || '';
+if (x.photo && x.photo.startsWith('data:')) {
+$('photoPreview').src = x.photo;
+$('previewBox').style.display = 'block';
+$('fileInfo').textContent = 'Foto lama: ' + (x.photoName || 'foto');
+} else {
+$('previewBox').style.display = 'none';
+}
+$('saveBtn').textContent = 'Simpan Perubahan';
+$('cancelBtn').hidden = false;
+setJenis('keluar');
+showPage('input');
+}
+function editMasuk(id) {
+let x = masuk.find(y => y.id === id);
+if (!x) {
+return;
+}
+editingId = id;
+setJenis('masuk');
+$('number').value = x.number || '';
+$('date').value = x.date || '';
+$('recipient').value = x.sender || '';
+$('subject').value = x.subject || '';
+$('summary').value = x.summary || '';
+$('signer').value = '';
+tempPhoto = x.photo || '';
+tempPhotoName = x.photoName || '';
+if (x.photo && x.photo.startsWith('data:')) {
+$('photoPreview').src = x.photo;
+$('previewBox').style.display = 'block';
+$('fileInfo').textContent = 'Foto lama: ' + (x.photoName || 'foto');
+} else {
+$('previewBox').style.display = 'none';
+}
+$('saveBtn').textContent = 'Simpan Perubahan';
+$('cancelBtn').hidden = false;
+setJenis('masuk');
+showPage('input');
+}
+$('photo').onchange = e => {
+let f = e.target.files[0];
+if (!f) {
+return;
+}
+if (f.size > 2 * 1024 * 1024) {
+alert('File terlalu besar! Maksimal 2MB. Kompres dulu fotonya.');
+e.target.value = '';
+return;
+}
+if (f.type === 'application/pdf') {
+tempPhoto = '';
+tempPhotoName = f.name;
+$('fileInfo').textContent = 'File PDF dipilih: ' + f.name + ' (PDF tidak disimpan gambarnya, hanya nama file)';
+$('previewBox').style.display = 'none';
+return;
+}
+let r = new FileReader();
+r.onload = ev => {
+tempPhoto = ev.target.result;
+tempPhotoName = f.name;
+$('photoPreview').src = tempPhoto;
+$('previewBox').style.display = 'block';
+$('fileInfo').textContent = 'Dipilih: ' + f.name + ' (' + Math.round(f.size / 1024) + ' KB)';
+};
 r.readAsDataURL(f);
 };
-$('removePhotoBtn').onclick=()=>{tempPhoto='';tempPhotoName='';$('photo').value='';$('previewBox').style.display='none';$('fileInfo').textContent='Foto dihapus.';};
-$('letterForm').onsubmit=e=>{
-e.preventDefault();
-let x={id:editingId||String(Date.now()),...Object.fromEntries(['number','date','recipient','subject','summary','signer'].map(k=>[k,$(k).value.trim()])),photo:tempPhoto,photoName:tempPhotoName};
-letters=editingId?letters.map(y=>y.id===editingId?x:y):[...letters,x];
-try{persist();}catch(err){alert('Penyimpanan penuh! Hapus foto lama atau pakai foto lebih kecil (di bawah 500KB).');return;}
-resetForm();showPage('list');
+$('removePhotoBtn').onclick = () => {
+tempPhoto = '';
+tempPhotoName = '';
+$('photo').value = '';
+$('previewBox').style.display = 'none';
+$('fileInfo').textContent = 'Foto dihapus.';
 };
-$('cancelBtn').onclick=resetForm;
-$('search').oninput=renderList;
-function renderList(){
-let q=$('search').value.toLowerCase();
-let a=letters.filter(x=>[x.number,x.recipient,x.subject].join(' ').toLowerCase().includes(q)).sort((x,y)=>y.date.localeCompare(x.date));
-$('tableBody').innerHTML='';$('empty').hidden=!!a.length;
-a.forEach((x,i)=>{
-let tr=document.createElement('tr');
-[i+1,x.number,x.date,x.recipient,x.subject].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.append(td);});
-let tdFoto=document.createElement('td');
-if(x.photo && x.photo.startsWith('data:image')){let im=document.createElement('img');im.src=x.photo;im.className='thumb';im.onclick=()=>window.open(x.photo,'_blank');tdFoto.append(im);}
-else if(x.photoName){tdFoto.textContent='📄 '+x.photoName;}else{tdFoto.textContent='-';}
+$('letterForm').onsubmit = e => {
+e.preventDefault();
+if (jenis === 'masuk') {
+let x = {
+id: editingId || String(Date.now()),
+number: $('number').value.trim(),
+date: $('date').value,
+sender: $('recipient').value.trim(),
+subject: $('subject').value.trim(),
+summary: $('summary').value.trim(),
+photo: tempPhoto,
+photoName: tempPhotoName
+};
+masuk = editingId ? masuk.map(y => y.id === editingId ? x : y) : [...masuk, x];
+try {
+persistMasuk();
+} catch(err) {
+alert('Penyimpanan penuh! Pakai foto lebih kecil.');
+return;
+}
+resetForm();
+showPage('list');
+setDaftar('masuk');
+return;
+}
+let x = {
+id: editingId || String(Date.now()),
+number: $('number').value.trim(),
+date: $('date').value,
+recipient: $('recipient').value.trim(),
+subject: $('subject').value.trim(),
+summary: $('summary').value.trim(),
+signer: $('signer').value.trim(),
+photo: tempPhoto,
+photoName: tempPhotoName
+};
+letters = editingId ? letters.map(y => y.id === editingId ? x : y) : [...letters, x];
+try {
+persist();
+} catch(err) {
+alert('Penyimpanan penuh! Hapus foto lama atau pakai foto lebih kecil (di bawah 500KB).');
+return;
+}
+resetForm();
+showPage('list');
+setDaftar('keluar');
+};
+$('cancelBtn').onclick = resetForm;
+$('search').oninput = renderList;
+$('mSearch').oninput = renderMasuk;
+function renderList() {
+let q = $('search').value.toLowerCase();
+let a = letters.filter(x => [x.number, x.recipient, x.subject].join(' ').toLowerCase().includes(q));
+a.sort((x, y) => y.date.localeCompare(x.date));
+$('tableBody').innerHTML = '';
+$('empty').hidden = !!a.length;
+a.forEach((x, i) => {
+let tr = document.createElement('tr');
+[i + 1, x.number, x.date, x.recipient, x.subject].forEach(v => {
+let td = document.createElement('td');
+td.textContent = v;
+tr.append(td);
+});
+let tdFoto = document.createElement('td');
+if (x.photo && x.photo.startsWith('data:')) {
+let im = document.createElement('img');
+im.src = x.photo;
+im.className = 'thumb';
+im.onclick = () => window.open(x.photo, '_blank');
+tdFoto.append(im);
+} else if (x.photoName) {
+tdFoto.textContent = '📄 ' + x.photoName;
+} else {
+tdFoto.textContent = '-';
+}
 tr.append(tdFoto);
-let td=document.createElement('td');
-let ed=document.createElement('button');let del=document.createElement('button');let pr=document.createElement('button');
-ed.className='btn alt';ed.textContent='Edit';ed.onclick=()=>editLetter(x.id);
-del.className='btn red';del.textContent='Hapus';del.style.marginLeft='5px';del.onclick=()=>{if(confirm('Hapus surat '+x.number+'?')){letters=letters.filter(y=>y.id!==x.id);persist();}};
-pr.className='btn';pr.textContent='Cetak';pr.style.marginLeft='5px';pr.onclick=()=>printLetter(x.id);
-td.append(ed,del,pr);tr.append(td);$('tableBody').append(tr);
+let td = document.createElement('td');
+let ed = document.createElement('button');
+ed.className = 'btn alt';
+ed.textContent = 'Edit';
+ed.onclick = () => editLetter(x.id);
+let del = document.createElement('button');
+del.className = 'btn red';
+del.textContent = 'Hapus';
+del.style.marginLeft = '5px';
+del.onclick = () => {
+if (confirm('Hapus surat ' + x.number + '?')) {
+letters = letters.filter(y => y.id !== x.id);
+persist();
+}
+};
+let pr = document.createElement('button');
+pr.className = 'btn';
+pr.textContent = 'Cetak';
+pr.style.marginLeft = '5px';
+pr.onclick = () => printLetter(x.id);
+td.append(ed, del, pr);
+tr.append(td);
+$('tableBody').append(tr);
 });
 }
-function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function printLetter(id){
-const x=letters.find(y=>y.id===id);if(!x)return;
-const w=window.open('','_blank');if(!w){alert('Izinkan pop-up browser untuk mencetak surat.');return;}
-let fotoHTML=x.photo?`<div style="margin-top:15px"><b>Lampiran Foto:</b><br><img src="${x.photo}" style="max-width:400px;max-height:300px;border:1px solid #ccc;margin-top:8px"></div>`:(x.photoName?`<p><b>Lampiran:</b> ${escapeHTML(x.photoName)}</p>`:'');
-w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Cetak Surat ${escapeHTML(x.number)}</title><style>
-*{box-sizing:border-box}
-body{margin:0;background:#e5e5e5;font-family:"Times New Roman",Times,serif;display:flex;justify-content:center;padding:20px 10px}
-.kertas-a4{width:210mm;min-height:297mm;height:297mm;background:#fff;padding:15mm 20mm;box-shadow:0 0 10px rgba(0,0,0,.25)}
-.pembungkus{width:100%}
-.kop-surat{display:flex;align-items:flex-star;gap:10px;padding:8px 0 4px;color:#000;width:100%}
-.kop-logo{width:72px;height:auto;max-height:110px;object-fit:contain;flex-shrink:0;margin-top:-6px}
-.kop-teks{flex:1;text-align:center;line-height:1.2;display:flex;flex-direction:column;justify-content:center}
-.kop-teks .baris1{font-size:21px;font-weight:bold;letter-spacing:.2px}
-.kop-teks .baris2{font-size:18px;font-weight:bold}
-.kop-teks .baris3{font-size:16px;font-weight:bold}
-.kop-teks .baris4{font-size:12px;margin-top:2px}
-.kop-garis{height:4px;background:#000;margin:4px 0 14px;width:100%}
-.isi-surat{width:100%;font-size:14px;line-height:1.6;text-align:justify}
-.isi-surat p{margin:0 0 10px}
-.isi-surat p:last-child{margin-bottom:0}
-@media print{body{background:#fff;padding:0;display:block}.kertas-a4{width:210mm;height:297mm;box-shadow:none;margin:0}@page{size:A4;margin:0}}
-</style></head><body><div class="kertas-a4"><div class="pembungkus"><div class="kop-surat"><img src="img.png.png" class="kop-logo"><div class="kop-teks"><div class="baris1">KEMENTERIAN AGAMA REPUBLIK INDONESIA</div><div class="baris2">KANTOR KEMENTERIAN AGAMA KABUPATEN SUMEDANG</div><div class="baris2">KANTOR URUSAN AGAMA KECAMATAN JATINUNGGAL</div><div class="baris4">Jl. Raya Wado-Kirisik KM.05 Jatinunggal - Sumedang</div></div></div><div class="kop-garis"></div><hr><table><tr><td width="150">Nomor Surat</td><td>: ${escapeHTML(x.number)}</td></tr><tr><td>Tanggal</td><td>: ${escapeHTML(x.date)}</td></tr><tr><td>Tujuan</td><td>: ${escapeHTML(x.recipient)}</td></tr><tr><td>Perihal</td><td>: ${escapeHTML(x.subject)}</td></tr><tr><td>Keterangan</td><td>: ${escapeHTML(x.summary||'-')}</td></tr></table>${fotoHTML}<div class="sign"><p>Penandatangan,</p><br><br><br><b>${escapeHTML(x.signer||'')}</b></div><script>window.onload=()=>window.print();<\/script></body></html>`);
+function renderMasuk() {
+let q = $('mSearch').value.toLowerCase();
+let a = masuk.filter(x => [x.number, x.sender, x.subject].join(' ').toLowerCase().includes(q));
+a.sort((x, y) => y.date.localeCompare(x.date));
+$('mTableBody').innerHTML = '';
+$('mEmpty').hidden = !!a.length;
+a.forEach((x, i) => {
+let tr = document.createElement('tr');
+[i + 1, x.number, x.date, x.sender, x.subject, x.summary].forEach(v => {
+let td = document.createElement('td');
+td.textContent = v;
+tr.append(td);
+});
+let tdFoto = document.createElement('td');
+if (x.photo && x.photo.startsWith('data:')) {
+let im = document.createElement('img');
+im.src = x.photo;
+im.className = 'thumb';
+im.onclick = () => window.open(x.photo, '_blank');
+tdFoto.append(im);
+} else if (x.photoName) {
+tdFoto.textContent = '📄 ' + x.photoName;
+} else {
+tdFoto.textContent = '-';
+}
+tr.append(tdFoto);
+let td = document.createElement('td');
+let ed = document.createElement('button');
+ed.className = 'btn alt';
+ed.textContent = 'Edit';
+ed.onclick = () => editMasuk(x.id);
+let del = document.createElement('button');
+del.className = 'btn red';
+del.textContent = 'Hapus';
+del.style.marginLeft = '5px';
+del.onclick = () => {
+if (confirm('Hapus surat masuk ' + x.number + '?')) {
+masuk = masuk.filter(y => y.id !== x.id);
+persistMasuk();
+}
+};
+let pr = document.createElement('button');
+pr.className = 'btn';
+pr.textContent = 'Cetak';
+pr.style.marginLeft = '5px';
+pr.onclick = () => printMasuk(x.id);
+td.append(ed, del, pr);
+tr.append(td);
+$('mTableBody').append(tr);
+});
+}
+function escapeHTML(v) {
+return String(v ?? '').replace(/[&<>"']/g, c => ({
+'&': '&amp;',
+'<': '&lt;',
+'>': '&gt;',
+'"': '&quot;',
+"'": '&#39;'
+}[c]));
+}
+function kopStyle() {
+return '*{box-sizing:border-box}'
++ 'body{margin:0;background:#e5e5e5;font-family:"Times New Roman",Times,serif;display:flex;justify-content:center;padding:20px 10px}'
++ '.kertas-a4{width:210mm;min-height:297mm;height:297mm;background:#fff;padding:15mm 20mm;box-shadow:0 0 10px rgba(0,0,0,.25)}'
++ '.pembungkus{width:100%}'
++ '.kop-surat{display:flex;align-items:center;gap:10px;padding:8px 0 4px;color:#000;width:100%}'
++ '.kop-logo{width:72px;height:auto;flex-shrink:0}'
++ '.kop-teks{flex:1;text-align:center;line-height:1.2}'
++ '.kop-teks .baris1{font-size:22px;font-weight:bold;letter-spacing:.2px}'
++ '.kop-teks .baris2{font-size:19px;font-weight:bold}'
++ '.kop-teks .baris4{font-size:15px;margin-top:2px}'
++ '.kop-garis{height:4px;background:#000;margin:4px 0 14px;width:100%}'
++ '.isi-surat{width:100%;font-size:14px;line-height:1.6;text-align:justify}'
++ '@media print{body{background:#fff;padding:0;display:block}.kertas-a4{width:210mm;height:297mm;box-shadow:none;margin:0}@page{size:A4;margin:0}}';
+}
+function kopHTML() {
+return '<div class="kop-surat">'
++ '<img src="img.png.png" class="kop-logo">'
++ '<div class="kop-teks">'
++ '<div class="baris1">KEMENTERIAN AGAMA REPUBLIK INDONESIA</div>'
++ '<div class="baris2">KANTOR KEMENTERIAN AGAMA KABUPATEN SUMEDANG</div>'
++ '<div class="baris2">KANTOR URUSAN AGAMA KECAMATAN JATINUNGGAL</div>'
++ '<div class="baris4">Jl. Raya Wado-Kirisik KM.05 Jatinunggal - Sumedang</div>'
++ '</div>'
++ '</div>'
++ '<div class="kop-garis"></div>'
++ '<hr>';
+}
+function printLetter(id) {
+const x = letters.find(y => y.id === id);
+if (!x) {
+return;
+}
+const w = window.open('', '_blank');
+if (!w) {
+alert('Izinkan pop-up browser untuk mencetak surat.');
+return;
+}
+let fotoHTML = '';
+if (x.photo) {
+fotoHTML = '<div style="margin-top:15px"><b>Lampiran Foto:</b><br><img src="' + x.photo + '" style="max-width:400px;max-height:300px;border:1px solid #ccc;margin-top:8px"></div>';
+} else if (x.photoName) {
+fotoHTML = '<p><b>Lampiran:</b> ' + escapeHTML(x.photoName) + '</p>';
+}
+w.document.write('<!doctype html>');
+w.document.write('<html lang="id">');
+w.document.write('<head>');
+w.document.write('<meta charset="utf-8">');
+w.document.write('<title>Cetak Surat ' + escapeHTML(x.number) + '</title>');
+w.document.write('<style>' + kopStyle() + '</style>');
+w.document.write('</head>');
+w.document.write('<body>');
+w.document.write('<div class="kertas-a4">');
+w.document.write('<div class="pembungkus">');
+w.document.write(kopHTML());
+w.document.write('<table>');
+w.document.write('<tr><td width="150">Nomor Surat</td><td>: ' + escapeHTML(x.number) + '</td></tr>');
+w.document.write('<tr><td>Tanggal</td><td>: ' + escapeHTML(x.date) + '</td></tr>');
+w.document.write('<tr><td>Tujuan</td><td>: ' + escapeHTML(x.recipient) + '</td></tr>');
+w.document.write('<tr><td>Perihal</td><td>: ' + escapeHTML(x.subject) + '</td></tr>');
+w.document.write('<tr><td>Keterangan</td><td>: ' + escapeHTML(x.summary || '-') + '</td></tr>');
+w.document.write('</table>');
+w.document.write(fotoHTML);
+w.document.write('<div>');
+w.document.write('<p>Penandatangan,</p>');
+w.document.write('<br>');
+w.document.write('<br>');
+w.document.write('<br>');
+w.document.write('<b>' + escapeHTML(x.signer || '') + '</b>');
+w.document.write('</div>');
+w.document.write('</div>');
+w.document.write('</div>');
+w.document.write('<script>window.onload=function(){window.print()};<\/script>');
+w.document.write('</body>');
+w.document.write('</html>');
 w.document.close();
 }
-function printAllLetters(){
-if(!letters.length){alert('Belum ada surat yang tersimpan.');return;}
-const w=window.open('','_blank');if(!w){alert('Izinkan pop-up browser untuk mencetak surat.');return;}
-const rows=[...letters].sort((a,b)=>a.date.localeCompare(b.date)).map((x,i)=>`<tr><td>${i+1}</td><td>${escapeHTML(x.number)}</td><td>${escapeHTML(x.date)}</td><td>${escapeHTML(x.recipient)}</td><td>${escapeHTML(x.subject)}</td><td>${escapeHTML(x.summary||'-')}</td></tr>`).join('');
-w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Daftar Surat Keluar</title><style>body{font-family:Arial,sans-serif;margin:25px;color:#111}h2{text-align:center}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #555;padding:8px;font-size:11px;text-align:left}th{background:#eee}@media print{body{margin:10mm}}</style></head><body><h3 style="text-align:center">DAFTAR SURAT KELUAR</h3><table><thead><tr><th>No.</th><th>Nomor Surat</th><th>Tanggal</th><th>Tujuan</th><th>Perihal</th><th>Keterangan</th></tr></thead><tbody>${rows}</tbody></table><script>window.onload=()=>window.print();<\/script></body></html>`);
+function printMasuk(id) {
+const x = masuk.find(y => y.id === id);
+if (!x) {
+return;
+}
+const w = window.open('', '_blank');
+if (!w) {
+alert('Izinkan pop-up browser untuk mencetak surat.');
+return;
+}
+let fotoHTML = '';
+if (x.photo) {
+fotoHTML = '<div style="margin-top:15px"><b>Lampiran Foto:</b><br><img src="' + x.photo + '" style="max-width:400px;max-height:300px;border:1px solid #ccc;margin-top:8px"></div>';
+} else if (x.photoName) {
+fotoHTML = '<p><b>Lampiran:</b> ' + escapeHTML(x.photoName) + '</p>';
+}
+w.document.write('<!doctype html>');
+w.document.write('<html lang="id">');
+w.document.write('<head>');
+w.document.write('<meta charset="utf-8">');
+w.document.write('<title>Cetak Surat Masuk ' + escapeHTML(x.number) + '</title>');
+w.document.write('<style>' + kopStyle() + '</style>');
+w.document.write('</head>');
+w.document.write('<body>');
+w.document.write('<div class="kertas-a4">');
+w.document.write(kopHTML());
+w.document.write('<table>');
+w.document.write('<tr><td width="160">Nomor Surat</td><td>: ' + escapeHTML(x.number) + '</td></tr>');
+w.document.write('<tr><td>Tanggal diterima</td><td>: ' + escapeHTML(x.date) + '</td></tr>');
+w.document.write('<tr><td>Pengirim</td><td>: ' + escapeHTML(x.sender) + '</td></tr>');
+w.document.write('<tr><td>Perihal</td><td>: ' + escapeHTML(x.subject) + '</td></tr>');
+w.document.write('<tr><td>Keterangan</td><td>: ' + escapeHTML(x.summary || '-') + '</td></tr>');
+w.document.write('</table>');
+w.document.write(fotoHTML);
+w.document.write('</div>');
+w.document.write('<script>window.onload=function(){window.print()};<\/script>');
+w.document.write('</body>');
+w.document.write('</html>');
 w.document.close();
 }
-function drawChart(){
-let c=$('chart'),r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;let z=c.getContext('2d');z.scale(d,d);let w=r.width,h=r.height,counts=Array(12).fill(0),yr=new Date().getFullYear();
-letters.forEach(x=>{let dt=new Date(x.date+'T12:00:00');if(dt.getFullYear()===yr)counts[dt.getMonth()]++;});
-let max=Math.max(4,...counts),L=28,B=28,T=12,pH=h-T-B,pW=w-L-8;z.font='11px Arial';z.strokeStyle='#e2e8f0';
-for(let j=0;j<=4;j++){let y=T+pH-j*pH/4;z.beginPath();z.moveTo(L,y);z.lineTo(w-5,y);z.stroke();z.fillStyle='#64748b';z.fillText(Math.round(max*j/4),2,y+4);}
-let labs=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];let step=pW/12,bw=Math.min(23,step*.58);
-counts.forEach((v,i)=>{let bh=v/max*(pH-4),x=L+i*step+(step-bw)/2,y=T+pH-bh;z.fillStyle='#3182bd';z.fillRect(x,y,bw,bh);z.textAlign='center';z.fillStyle='#64748b';z.fillText(labs[i],x+bw/2,h-8);if(v){z.fillStyle='#174b78';z.fillText(v,x+bw/2,y-4);}});
+function printAllLetters() {
+if (!letters.length) {
+alert('Belum ada surat yang tersimpan.');
+return;
 }
-function render(){
-let now=new Date(),ym=localDate(now).slice(0,7),yr=String(now.getFullYear());
-$('total').textContent=letters.length;$('monthTotal').textContent=letters.filter(x=>x.date.startsWith(ym)).length;$('yearTotal').textContent=letters.filter(x=>x.date.startsWith(yr)).length;
-let recent=[...letters].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);$('recent').innerHTML='';
-if(!recent.length)$('recent').textContent='Belum ada surat.';
-recent.forEach(x=>{let d=document.createElement('div');d.className='recent';let b=document.createElement('b');b.textContent=x.number;let p=document.createElement('div');p.className='muted';p.textContent=x.subject+' · '+x.date;d.append(b,p);$('recent').append(d);});
-renderList();drawChart();
+const w = window.open('', '_blank');
+if (!w) {
+alert('Izinkan pop-up browser untuk mencetak surat.');
+return;
 }
-addEventListener('resize',()=>{if($('homePage').classList.contains('active'))drawChart();});
+const rows = [...letters]
+.sort((a, b) => a.date.localeCompare(b.date))
+.map((x, i) => '<tr><td>' + (i + 1) + '</td><td>' + escapeHTML(x.number) + '</td><td>' + escapeHTML(x.date) + '</td><td>' + escapeHTML(x.recipient) + '</td><td>' + escapeHTML(x.subject) + '</td><td>' + escapeHTML(x.summary || '-') + '</td></tr>')
+.join('');
+w.document.write('<!doctype html>');
+w.document.write('<html lang="id">');
+w.document.write('<head>');
+w.document.write('<meta charset="utf-8">');
+w.document.write('<title>Daftar Surat Keluar</title>');
+w.document.write('<style>body{font-family:Arial,sans-serif;margin:25px;color:#111}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #555;padding:8px;font-size:11px;text-align:left}th{background:#eee}@media print{body{margin:10mm}}</style>');
+w.document.write('</head>');
+w.document.write('<body>');
+w.document.write('<h3 style="text-align:center">DAFTAR SURAT KELUAR</h3>');
+w.document.write('<table>');
+w.document.write('<thead><tr><th>No.</th><th>Nomor Surat</th><th>Tanggal</th><th>Tujuan</th><th>Perihal</th><th>Keterangan</th></tr></thead>');
+w.document.write('<tbody>' + rows + '</tbody>');
+w.document.write('</table>');
+w.document.write('<script>window.onload=function(){window.print()};<\/script>');
+w.document.write('</body>');
+w.document.write('</html>');
+w.document.close();
+}
+function drawChart() {
+let c = $('chart');
+if (!$('homePage').classList.contains('active')) {
+return;
+}
+let r = c.getBoundingClientRect();
+if (!r.width) {
+return;
+}
+let d = devicePixelRatio || 1;
+c.width = r.width * d;
+c.height = r.height * d;
+let z = c.getContext('2d');
+z.scale(d, d);
+let w = r.width;
+let h = r.height;
+let counts = Array(12).fill(0);
+let yr = new Date().getFullYear();
+letters.forEach(x => {
+let dt = new Date(x.date + 'T12:00:00');
+if (dt.getFullYear() === yr) {
+counts[dt.getMonth()]++;
+}
+});
+let max = Math.max(4, ...counts);
+let L = 28;
+let B = 28;
+let T = 12;
+let pH = h - T - B;
+let pW = w - L - 8;
+z.font = '11px Arial';
+z.strokeStyle = '#e2e8f0';
+for (let j = 0; j <= 4; j++) {
+let y = T + pH - j * pH / 4;
+z.beginPath();
+z.moveTo(L, y);
+z.lineTo(w - 5, y);
+z.stroke();
+z.fillStyle = '#64748b';
+z.fillText(Math.round(max * j / 4), 2, y + 4);
+}
+let labs = [
+'Jan',
+'Feb',
+'Mar',
+'Apr',
+'Mei',
+'Jun',
+'Jul',
+'Agu',
+'Sep',
+'Okt',
+'Nov',
+'Des'
+];
+let step = pW / 12;
+let bw = Math.min(23, step * .58);
+counts.forEach((v, i) => {
+let bh = v / max * (pH - 4);
+let x = L + i * step + (step - bw) / 2;
+let y = T + pH - bh;
+z.fillStyle = '#3182bd';
+z.fillRect(x, y, bw, bh);
+z.textAlign = 'center';
+z.fillStyle = '#64748b';
+z.fillText(labs[i], x + bw / 2, h - 8);
+if (v) {
+z.fillStyle = '#174b78';
+z.fillText(v, x + bw / 2, y - 4);
+}
+});
+}
+function render() {
+let now = new Date();
+let ym = localDate(now).slice(0, 7);
+let yr = String(now.getFullYear());
+$('total').textContent = letters.length;
+$('monthTotal').textContent = letters.filter(x => x.date.startsWith(ym)).length;
+$('yearTotal').textContent = letters.filter(x => x.date.startsWith(yr)).length;
+let recent = [...letters].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+$('recent').innerHTML = '';
+if (!recent.length) {
+$('recent').textContent = 'Belum ada surat.';
+}
+recent.forEach(x => {
+let d = document.createElement('div');
+d.className = 'recent';
+let b = document.createElement('b');
+b.textContent = x.number;
+let p = document.createElement('div');
+p.className = 'muted';
+p.textContent = x.subject + ' · ' + x.date;
+d.append(b, p);
+$('recent').append(d);
+});
+renderList();
+drawChart();
+}
+addEventListener('resize', () => {
+if ($('homePage').classList.contains('active')) {
+drawChart();
+}
+});
 checkLogin();
+setJenis('keluar');
 render();
+renderMasuk();
 </script>
 </body>
 </html>
